@@ -1,15 +1,20 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Web Architecture Playbook — Stop AI coding assistants from shipping toy demos that break in production" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img src="./assets/banner-dark.svg" alt="Web Architecture Playbook — Stop AI coding assistants from shipping toy demos that break in production" width="100%"/>
+  </picture>
 </p>
 
 <p align="center">
   <strong>Stop Claude Code, Cursor, Windsurf &amp; Antigravity from shipping toy demos that break in production.</strong><br/>
-  Drop-in 2026 Agent Skill + 4 zero-dependency Node.js CLIs for 26-rule OWASP &amp; production audits, capacity math, zero-downtime DB migrations, and safe Git/CI workflows.
+  Drop-in 2026 Agent Skill + 4 zero-dependency Node.js CLIs for 26-rule OWASP &amp; production audits, <code>--ai-prompt</code> auto-remediation, capacity presets, and PR gatekeeping.
 </p>
 
 <p align="center">
   <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml"><img src="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.1.0-38bdf8.svg" alt="Release v3.1.0"/></a>
+  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.2.0-38bdf8.svg" alt="Release v3.2.0"/></a>
+  <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/"><img src="https://img.shields.io/badge/Live%20Calculator-GitHub%20Pages-3FB950.svg" alt="Live Interactive Calculator"/></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0-34d399.svg" alt="Node >= 18"/></a>
   <img src="https://img.shields.io/badge/dependencies-zero-a78bfa.svg" alt="Zero Dependencies"/>
   <img src="https://img.shields.io/badge/audit%20rules-26-f59e0b.svg" alt="26 Audit Rules"/>
@@ -17,7 +22,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./SKILL.md">Agent Entrypoint (SKILL.md)</a> · <a href="./CONTRIBUTING.md">Contribute a Rule</a>
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/">Interactive Calculator</a> · <a href="./SKILL.md">Agent Entrypoint (SKILL.md)</a> · <a href="./CONTRIBUTING.md">Contribute a Rule</a>
 </p>
 
 ---
@@ -25,8 +30,14 @@
 ### Try It On Your Own Repo in 3 Seconds (Zero Install)
 
 ```bash
+# 1. Audit your repo (or test on ./examples/vulnerable-starter)
 npx github:jimalik0113-coder/web-architecture-playbook audit .
+
+# 2. Generate a structured remediation prompt to paste straight into Claude Code / Cursor
+npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
 ```
+
+*(On mobile? Try the **[Live Interactive Capacity Calculator & 26-Rule Explorer](https://jimalik0113-coder.github.io/web-architecture-playbook/)** right in your browser!)*
 
 <p align="center">
   <img src="./assets/demo.gif" alt="Live terminal demo: auditing an AI-generated web app in milliseconds, catching the 130x Mean Trap, and passing Grade A+ with Git hygiene checks" width="920"/>
@@ -49,13 +60,30 @@ AI coding assistants are fantastic at generating plausible demos — and notorio
 
 ---
 
-## Core Engineering Impact & Calibrated Benchmarks (2026)
+## Core Engineering Impact & Reproducible Benchmarks (2026)
 
-Every guardrail in this playbook is backed by deterministic CLI verification and real systems math — cutting AI-generated repo defects from **`GRADE F` (10 findings) → `GRADE A+` (0 findings)** in `<10 ms`, exposing the **130× burst Mean Trap**, and enforcing a **`28 ms` end-to-end sync latency budget**:
+Every guardrail in this playbook is verifiable locally — cutting AI-generated starter defects from **`GRADE F` (4 HIGH, 6 MEDIUM) → `GRADE A+` (0 findings)** in `<10 ms`, exposing the **130× burst Mean Trap**, and enforcing a **`28 ms` end-to-end sync latency budget**:
 
 <p align="center">
-  <img src="./assets/architecture-benchmark.svg" alt="Core engineering impact: (a) 26-rule auto-audit impact GRADE F to A+, (b) 130x Capacity Mean Trap at 1.95M DAU, (c) 28 ms end-to-end sync latency budget" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-benchmark-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-benchmark-light.svg" />
+    <img src="./assets/architecture-benchmark-dark.svg" alt="Core engineering impact: (a) 26-rule auto-audit impact GRADE F to A+, (b) 130x Capacity Mean Trap at 1.95M DAU, (c) 28 ms end-to-end sync latency budget" width="100%"/>
+  </picture>
 </p>
+
+**Reproduce this `GRADE F (10) → GRADE A+ (0)` benchmark locally in 3 seconds** (verified on every CI run):
+
+```bash
+# Unassisted AI starter -> GRADE F (4 HIGH, 6 MEDIUM)
+npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/vulnerable-starter
+
+# Generate exact remediation prompt for Claude Code / Cursor
+npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/vulnerable-starter --ai-prompt
+
+# Same app after applying Web Architecture Playbook -> GRADE A+ (0 findings)
+npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/production-ready --strict
+```
 
 ---
 
@@ -93,19 +121,45 @@ Once installed, your coding agent automatically activates [SKILL.md](./SKILL.md)
 Every CLI supports `--help`, `--json`, `--strict`, and runs with bare **Node.js >= 18** (`wap` / `web-architecture-playbook` / `node scripts/*.mjs`):
 
 ```bash
-# 1. Audit any web repo against 26 OWASP & production rules (exits 1 on HIGH in --strict mode)
+# 1. Audit any web repo against 26 OWASP & production rules (or generate --ai-prompt fix loop)
 npx github:jimalik0113-coder/web-architecture-playbook audit . --strict
+npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
 
-# 2. Pick Stage 1–4, detect the Mean Trap, size DB connection pools, Bloom RAM & SLO budget
-npx github:jimalik0113-coder/web-architecture-playbook advisor \
-  --dau 200000 --burst-pct 10 --burst-sec 10 --retry-mult 3 \
-  --team 12 --replicas 20 --db-max-conns 200 --bloom-items 5000000 --slo 99.95
+# 2. Instant architecture presets (startup | growth | scale) or zero-dep interactive wizard
+npx github:jimalik0113-coder/web-architecture-playbook advisor --preset growth
+npx github:jimalik0113-coder/web-architecture-playbook advisor --interactive
 
 # 3. Scaffold .gitignore, .env.example, PR checklist, CI+gitleaks & pinned non-root Dockerfile
 npx github:jimalik0113-coder/web-architecture-playbook scaffold ./my-app --stack node --dry-run
 
 # 4. Pre-commit & pre-PR Git guard (branch, Conventional Commits, conflicts, staged secrets, .gitignore)
 npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
+```
+
+---
+
+## Gate Every Pull Request (GitHub Action + Grade A+ Badge)
+
+Drop this **10-line workflow** into `.github/workflows/wap-audit.yml` to audit every PR automatically and publish a Markdown Grade summary:
+
+```yaml
+name: Production Architecture Audit
+on: [pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jimalik0113-coder/web-architecture-playbook@v3.2.0
+        with:
+          path: "."
+          strict: "true"
+```
+
+Once your repo passes `--strict` with **0 HIGH, 0 MEDIUM**, showcase your **Grade A+ Badge**:
+
+```markdown
+[![Web Architecture Grade A+](https://img.shields.io/badge/Web%20Arch%20Audit-Grade%20A%2B-3FB950.svg)](https://github.com/jimalik0113-coder/web-architecture-playbook)
 ```
 
 ---

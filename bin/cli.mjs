@@ -44,7 +44,9 @@ Commands:
 
 Quick Examples:
   wap audit . --strict
-  wap advisor --dau 200000 --burst-pct 10 --burst-sec 10 --retry-mult 3 --replicas 16 --bloom-items 5000000
+  wap audit . --ai-prompt
+  wap advisor --preset growth
+  wap advisor --interactive
   wap scaffold ./my-app --stack node --dry-run
   wap git-check . --msg "feat(orders): add Idempotency-Key guard" --strict
   wap install claude

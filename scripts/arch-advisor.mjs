@@ -1,11 +1,36 @@
 #!/usr/bin/env node
 /**
  * Production Web Architecture Stage Selector & Capacity / Pool / Bloom / SLO Calculator.
- * Distilled from the 2026 production web architecture playbook.
+ * Supports quick presets (--preset startup|growth|scale), zero-dep interactive wizard (-i),
+ * and full custom CLI flags.
  *
  * Usage:
- *   node scripts/arch-advisor.mjs --dau 200000 --team 12 --burst-pct 10 --burst-sec 10 --retry-mult 3 --replicas 16 --db-max-conns 200 --bloom-items 5000000 --slo 99.95 [--strict-tx] [--htap] [--untrusted-code] [--json] [--help]
+ *   node scripts/arch-advisor.mjs --preset growth
+ *   node scripts/arch-advisor.mjs --interactive
+ *   node scripts/arch-advisor.mjs --dau 200000 --team 12 --replicas 20 --db-max-conns 200 --bloom-items 5000000 --slo 99.95 [--json]
  */
+import readline from "node:readline/promises";
+
+const PRESETS = {
+  startup: {
+    label: "Startup MVP / Early Growth (10K DAU)",
+    dau: 10000, readsPerUser: 15, burstPct: 8, burstSec: 15, retryMult: 2,
+    team: 4, replicas: 2, dbMaxConns: 100, bloomItems: 500000, bloomFp: 0.01,
+    slo: 99.9, strictTx: false, htap: false, untrustedCode: false
+  },
+  growth: {
+    label: "Growth SaaS / High Read (200K DAU)",
+    dau: 200000, readsPerUser: 20, burstPct: 10, burstSec: 10, retryMult: 3,
+    team: 12, replicas: 20, dbMaxConns: 200, bloomItems: 5000000, bloomFp: 0.01,
+    slo: 99.95, strictTx: false, htap: false, untrustedCode: false
+  },
+  scale: {
+    label: "High-Scale Platform / Strict Invariants (1.95M DAU)",
+    dau: 1950000, readsPerUser: 20, burstPct: 10, burstSec: 10, retryMult: 3,
+    team: 35, replicas: 48, dbMaxConns: 300, bloomItems: 5000000, bloomFp: 0.01,
+    slo: 99.95, strictTx: true, htap: true, untrustedCode: false
+  }
+};
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(`
@@ -13,8 +38,15 @@ Production Web Architecture Advisor (2026)
 
 Usage:
   node scripts/arch-advisor.mjs [options]
+  wap advisor [--preset startup|growth|scale | --interactive]
 
-Options:
+Quick Presets (override any flag on top):
+  --preset startup       10K DAU, 4 devs, 2 replicas, 100 DB conns, 99.9% SLO
+  --preset growth        200K DAU, 12 devs, 20 replicas, 200 DB conns, 5M Bloom, 99.95% SLO
+  --preset scale         1.95M DAU, 35 devs, 48 replicas, strict-tx + HTAP, 99.95% SLO
+  --interactive, -i      Zero-dependency guided Q&A wizard (also auto-starts when run with no args in a TTY)
+
+Custom Options:
   --dau <n>              Daily active users (default: 5000)
   --reads-per-user <n>   Average daily read requests per user (default: 20)
   --burst-pct <n>        Percent of DAU clicking in peak spike window (default: 10)
@@ -35,6 +67,10 @@ Options:
   process.exit(0);
 }
 
+function argStr(name, fallback = "") {
+  const i = process.argv.indexOf(name);
+  return i >= 0 && process.argv[i + 1] !== undefined ? process.argv[i + 1] : fallback;
+}
 function argNum(name, fallback) {
   const i = process.argv.indexOf(name);
   if (i < 0 || process.argv[i + 1] === undefined) return fallback;
@@ -42,22 +78,72 @@ function argNum(name, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 const hasFlag = (name) => process.argv.includes(name);
-
-const dau = Math.max(1, argNum("--dau", 5000));
-const readsPerUser = Math.max(1, argNum("--reads-per-user", 20));
-const burstPct = Math.max(0.1, argNum("--burst-pct", 10));
-const burstSec = Math.max(1, argNum("--burst-sec", 10));
-const retryMult = Math.max(1, argNum("--retry-mult", 3));
-const team = Math.max(1, argNum("--team", 3));
-const replicas = Math.max(0, Math.floor(argNum("--replicas", 0)));
-const dbMaxConns = Math.max(20, Math.floor(argNum("--db-max-conns", 200)));
-const bloomItems = Math.max(0, argNum("--bloom-items", 0));
-const bloomFp = Math.min(0.5, Math.max(0.0001, argNum("--bloom-fp", 0.01)));
-const slo = Math.min(99.9999, Math.max(90, argNum("--slo", 99.95)));
-const strictTx = hasFlag("--strict-tx");
-const htap = hasFlag("--htap");
-const untrustedCode = hasFlag("--untrusted-code");
 const asJson = hasFlag("--json");
+
+const presetName = argStr("--preset", "").toLowerCase();
+if (presetName && !PRESETS[presetName]) {
+  console.error(`Unknown --preset "${presetName}". Available presets: ${Object.keys(PRESETS).join(", ")}`);
+  process.exit(1);
+}
+const base = presetName
+  ? { ...PRESETS[presetName] }
+  : {
+      dau: 5000, readsPerUser: 20, burstPct: 10, burstSec: 10, retryMult: 3,
+      team: 3, replicas: 0, dbMaxConns: 200, bloomItems: 0, bloomFp: 0.01,
+      slo: 99.95, strictTx: false, htap: false, untrustedCode: false
+    };
+
+const interactive = hasFlag("--interactive") || hasFlag("-i") || (process.argv.length <= 2 && Boolean(process.stdin.isTTY) && !asJson);
+
+async function runWizard(defaults) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  console.log("\n=== Production Web Architecture Advisor · Interactive Wizard ===");
+  console.log("Press Enter to accept the default value shown in [brackets].\n");
+  try {
+    const askNum = async (q, def) => {
+      const ans = (await rl.question(`${q} [${def}]: `)).trim();
+      if (!ans) return def;
+      const n = Number(ans.replace(/[,_\s]/g, ""));
+      return Number.isFinite(n) && n >= 0 ? n : def;
+    };
+    const askYesNo = async (q, def) => {
+      const ans = (await rl.question(`${q} [${def ? "Y/n" : "y/N"}]: `)).trim().toLowerCase();
+      if (!ans) return def;
+      return ans === "y" || ans === "yes";
+    };
+    defaults.dau = Math.max(1, await askNum("1. Daily Active Users (DAU)", defaults.dau));
+    defaults.team = Math.max(1, await askNum("2. Engineering team headcount", defaults.team));
+    defaults.replicas = Math.max(0, Math.floor(await askNum("3. Peak app replicas (0 to skip DB pool math)", defaults.replicas || 4)));
+    if (defaults.replicas > 0) {
+      defaults.dbMaxConns = Math.max(20, Math.floor(await askNum("4. Primary DB max_connections", defaults.dbMaxConns)));
+    }
+    defaults.bloomItems = Math.max(0, Math.floor(await askNum("5. Catalog keys for Bloom filter sizing (0 to skip)", defaults.bloomItems || 1000000)));
+    defaults.strictTx = await askYesNo("6. Strict money / inventory / seat uniqueness invariants?", defaults.strictTx);
+    defaults.htap = await askYesNo("7. Real-time cross-tenant OLAP analytics (HTAP)?", defaults.htap);
+  } finally {
+    rl.close();
+  }
+  return defaults;
+}
+
+if (interactive) {
+  await runWizard(base);
+}
+
+const dau = Math.max(1, argNum("--dau", base.dau));
+const readsPerUser = Math.max(1, argNum("--reads-per-user", base.readsPerUser));
+const burstPct = Math.max(0.1, argNum("--burst-pct", base.burstPct));
+const burstSec = Math.max(1, argNum("--burst-sec", base.burstSec));
+const retryMult = Math.max(1, argNum("--retry-mult", base.retryMult));
+const team = Math.max(1, argNum("--team", base.team));
+const replicas = Math.max(0, Math.floor(argNum("--replicas", base.replicas)));
+const dbMaxConns = Math.max(20, Math.floor(argNum("--db-max-conns", base.dbMaxConns)));
+const bloomItems = Math.max(0, argNum("--bloom-items", base.bloomItems));
+const bloomFp = Math.min(0.5, Math.max(0.0001, argNum("--bloom-fp", base.bloomFp)));
+const slo = Math.min(99.9999, Math.max(90, argNum("--slo", base.slo)));
+const strictTx = hasFlag("--strict-tx") || base.strictTx;
+const htap = hasFlag("--htap") || base.htap;
+const untrustedCode = hasFlag("--untrusted-code") || base.untrustedCode;
 
 // 1. Capacity Math (Mean Trap detection)
 const avgQps = (dau * readsPerUser) / 86400;
@@ -173,6 +259,7 @@ const errBudgetMinMonth = +(((100 - slo) / 100) * 43200).toFixed(2);
 const errBudgetSecDay = +(((100 - slo) / 100) * 86400).toFixed(1);
 
 const result = {
+  preset: presetName || null,
   inputs: { dau, readsPerUser, burstPct, burstSec, retryMult, team, replicas, dbMaxConns, strictTx, htap, untrustedCode, slo },
   recommendedStage: stage,
   stageName: STAGE_PLANS[stage].name,
@@ -200,6 +287,7 @@ if (asJson) {
 }
 
 console.log(`\n=== Production Web Architecture Advisor (2026) ===`);
+if (presetName) console.log(`Preset       : ${presetName} — ${PRESETS[presetName].label}`);
 console.log(`Target Stage : ${result.stageName}`);
 console.log(`\n[Capacity & Mean-Trap Analysis]`);
 console.log(`  Daily Avg QPS            : ${result.capacity.dailyAvgQps} QPS`);

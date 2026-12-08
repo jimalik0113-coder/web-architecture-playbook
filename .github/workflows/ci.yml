@@ -25,6 +25,12 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Run full skill & CLI test suite
         run: npm test
+      - name: Dogfood composite GitHub Action on production-ready example
+        if: runner.os == 'Linux' && matrix.node == 22
+        uses: ./
+        with:
+          path: "./examples/production-ready"
+          strict: "true"
       - name: Run Git hygiene guard on pull requests
         if: github.event_name == 'pull_request'
         run: node scripts/git-hygiene-check.mjs --dir . --strict

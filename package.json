@@ -1,10 +1,10 @@
 {
   "name": "web-architecture-playbook",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Stop Cursor & Claude Code from shipping toy demos that break in production. Drop-in Agent Skill + 4 zero-dep CLIs for 26-rule OWASP audits, zero-downtime DB migrations & production web architecture.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/jimalik0113-coder/web-architecture-playbook#readme",
+  "homepage": "https://jimalik0113-coder.github.io/web-architecture-playbook/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jimalik0113-coder/web-architecture-playbook.git"

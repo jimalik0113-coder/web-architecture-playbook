@@ -70,7 +70,7 @@ try {
     const txt = fs.readFileSync(f, "utf8");
     assert(!BAD_LOCAL_PATH.test(txt), `No hardcoded local user path in ${path.relative(ROOT, f)}`);
     if (f.endsWith(".md")) {
-      for (const m of txt.matchAll(/(?:\[[^\]]+\]\(|src=")(\.\.?\/[^)#"\s]+)/g)) {
+      for (const m of txt.matchAll(/(?:\[[^\]]+\]\(|(?:src|srcset)=")(\.\.?\/[^)#"\s]+)/g)) {
         const target = path.resolve(path.dirname(f), m[1]);
         assert(fs.existsSync(target), `Link/Asset ${m[1]} in ${path.relative(ROOT, f)} exists`);
       }
@@ -117,6 +117,14 @@ try {
   assert(j4.bloomFilter.memoryMB === 5.71 && j4.bloomFilter.optimalHashes === 7, `Bloom = 5.71 MB (k=7)`);
   assert(j4.sloBudget.allowedDowntimeMinPerMonth === 21.6, `SLO 99.95% budget = 21.6 min/mo`);
   assert(j4.dbPool.recommendedPoolPerReplica === 7 && j4.dbPool.recommendPgBouncerOrProxySQL === true, `DB pool math (20 replicas / 200 max_conns → 7/replica + PgBouncer alert)`);
+
+  // Presets & override tests
+  const pStart = JSON.parse(runNode(CLI, ["advisor", "--preset", "startup", "--json"]).stdout);
+  assert(pStart.preset === "startup" && pStart.recommendedStage === 2 && pStart.inputs.dau === 10000, "advisor --preset startup resolves Stage 2 @ 10K DAU");
+  const pGrowth = JSON.parse(runNode(CLI, ["advisor", "--preset", "growth", "--json"]).stdout);
+  assert(pGrowth.preset === "growth" && pGrowth.recommendedStage === 3 && pGrowth.dbPool.recommendPgBouncerOrProxySQL === true, "advisor --preset growth resolves Stage 3 + PgBouncer");
+  const pScale = JSON.parse(runNode(CLI, ["advisor", "--preset", "scale", "--dau", "2500000", "--json"]).stdout);
+  assert(pScale.preset === "scale" && pScale.recommendedStage === 4 && pScale.inputs.dau === 2500000, "advisor --preset scale supports flag override");
 
   // ===== 4. scaffold-web-baseline.mjs (Dry-Run + All 4 Stacks + Zero Audit Violations) =====
   console.log("\n[4] Testing scaffold-web-baseline.mjs ...");
@@ -286,6 +294,30 @@ try {
   const ghClean = runNode(GITGUARD, ["--dir", gitDir, "--msg", "feat(orders): add Idempotency-Key guard", "--commits", "1", "--json", "--strict"]);
   const ghCleanRes = JSON.parse(ghClean.stdout);
   assert(ghClean.code === 0 && ghCleanRes.findings.length === 0, `Clean git branch passes with 0 findings`);
+
+  // ===== 7. Reproducible Examples, --ai-prompt, Composite Action & GitHub Pages Site =====
+  console.log("\n[7] Verifying reproducible examples/, --ai-prompt, action.yml & docs/index.html ...");
+  const exVuln = runNode(CLI, ["audit", path.join(ROOT, "examples", "vulnerable-starter"), "--json", "--strict"]);
+  assert(exVuln.code === 1, "examples/vulnerable-starter exits 1 under --strict");
+  const exVulnJson = JSON.parse(exVuln.stdout);
+  assert(exVulnJson.grade === "F" && exVulnJson.summary.high === 4 && exVulnJson.summary.medium === 6,
+    `examples/vulnerable-starter reproduces exact GRADE F (4 HIGH, 6 MEDIUM — got ${exVulnJson.grade}: ${exVulnJson.summary.high}H/${exVulnJson.summary.medium}M)`);
+
+  const exPrompt = runNode(CLI, ["audit", path.join(ROOT, "examples", "vulnerable-starter"), "--ai-prompt"]);
+  assert(exPrompt.code === 0 && /Verification Contract/.test(exPrompt.stdout) && /references\/0/.test(exPrompt.stdout),
+    "--ai-prompt generates structured remediation prompt with reference citations");
+
+  const exProd = runNode(CLI, ["audit", path.join(ROOT, "examples", "production-ready"), "--json", "--strict"]);
+  const exProdJson = JSON.parse(exProd.stdout);
+  assert(exProd.code === 0 && exProdJson.grade === "A+" && exProdJson.findings.length === 0,
+    `examples/production-ready reproduces exact GRADE A+ (0 findings)`);
+
+  const actionYml = fs.readFileSync(path.join(ROOT, "action.yml"), "utf8");
+  assert(/using:\s*"composite"/.test(actionYml) && /GITHUB_STEP_SUMMARY/.test(actionYml), "action.yml is a valid composite GitHub Action with Job Summary");
+
+  const pagesHtml = fs.readFileSync(path.join(ROOT, "docs", "index.html"), "utf8");
+  assert(!/<script[^>]+src=["']https?:/i.test(pagesHtml) && !BAD_LOCAL_PATH.test(pagesHtml) && /Interactive Architecture/.test(pagesHtml),
+    "docs/index.html is zero-CDN, portable, and contains Interactive Architecture Calculator");
 
   console.log(`\n✅ ALL ${passed} VERIFICATION ASSERTIONS PASSED!\n`);
 } finally {

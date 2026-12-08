@@ -1,0 +1,80 @@
+name: "Web Architecture Playbook Audit"
+description: "Run the 26-rule zero-dependency OWASP & production readiness auditor on pull requests and publish a Markdown summary."
+author: "jimalik0113-coder"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Target directory to audit relative to workspace root"
+    required: false
+    default: "."
+  strict:
+    description: "Fail the workflow (exit 1) when any HIGH severity finding is detected"
+    required: false
+    default: "true"
+  ai-prompt:
+    description: "Also print a structured --ai-prompt remediation block in workflow logs"
+    required: false
+    default: "false"
+
+outputs:
+  grade:
+    description: "Computed production readiness grade (A+ through F)"
+    value: ${{ steps.run-audit.outputs.grade }}
+  high-count:
+    description: "Number of HIGH severity findings"
+    value: ${{ steps.run-audit.outputs.high }}
+  medium-count:
+    description: "Number of MEDIUM severity findings"
+    value: ${{ steps.run-audit.outputs.medium }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run 26-rule production & OWASP repo audit
+      id: run-audit
+      shell: bash
+      env:
+        WAP_PATH: ${{ inputs.path }}
+        WAP_STRICT: ${{ inputs.strict }}
+        WAP_AI_PROMPT: ${{ inputs.ai-prompt }}
+        WAP_ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set +e
+        JSON_OUT=$(node "$WAP_ACTION_DIR/scripts/audit-web-repo.mjs" --dir "$WAP_PATH" --json)
+        node -e '
+          const fs = require("node:fs");
+          const report = JSON.parse(process.argv[1]);
+          const ghOut = process.env.GITHUB_OUTPUT;
+          if (ghOut) {
+            fs.appendFileSync(ghOut, `grade=${report.grade}\nhigh=${report.summary.high}\nmedium=${report.summary.medium}\n`);
+          }
+          const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+          if (summaryPath) {
+            const rows = report.findings.slice(0, 15).map(f =>
+              `| **${f.severity}** | \`${f.ruleId}\` | \`${f.file}:${f.line}\` | ${f.message.replace(/\|/g, "\\|")} |`
+            ).join("\n");
+            const md = [
+              `### Web Architecture Playbook Audit — Grade **${report.grade}**`,
+              `Scanned **${report.scannedFiles}** files in **${report.durationMs} ms** · **${report.summary.high} HIGH**, **${report.summary.medium} MEDIUM**`,
+              "",
+              report.findings.length
+                ? `| Severity | Rule | Location | Finding |\n| :--- | :--- | :--- | :--- |\n${rows}`
+                : "✓ All 26 OWASP & production readiness checks passed!",
+              "",
+              `<sub>Powered by [web-architecture-playbook](https://github.com/jimalik0113-coder/web-architecture-playbook)</sub>`
+            ].join("\n");
+            fs.appendFileSync(summaryPath, md + "\n");
+          }
+        ' "$JSON_OUT"
+        if [ "$WAP_AI_PROMPT" = "true" ]; then
+          node "$WAP_ACTION_DIR/scripts/audit-web-repo.mjs" --dir "$WAP_PATH" --ai-prompt
+        else
+          node "$WAP_ACTION_DIR/scripts/audit-web-repo.mjs" --dir "$WAP_PATH"
+        fi
+        if [ "$WAP_STRICT" = "true" ]; then
+          node "$WAP_ACTION_DIR/scripts/audit-web-repo.mjs" --dir "$WAP_PATH" --strict > /dev/null
+          exit $?
+        fi

@@ -18,6 +18,7 @@ Usage:
 
 Options:
   --dir <path>   Repository directory to scan (default: current directory; positional arg also supported)
+  --ai-prompt    Output a structured remediation prompt to paste into Claude Code / Cursor / Antigravity
   --json         Output machine-readable JSON report
   --strict       Exit with code 1 if any HIGH severity finding is detected
   --color        Force ANSI colorized terminal output
@@ -44,8 +45,9 @@ function positionalDir() {
 }
 const rootDir = path.resolve(arg("--dir", positionalDir() || process.cwd()));
 const asJson = process.argv.includes("--json");
+const aiPrompt = process.argv.includes("--ai-prompt");
 const strict = process.argv.includes("--strict");
-const useColor = !asJson && !process.argv.includes("--no-color") && !process.env.NO_COLOR && (process.argv.includes("--color") || Boolean(process.stdout.isTTY));
+const useColor = !asJson && !aiPrompt && !process.argv.includes("--no-color") && !process.env.NO_COLOR && (process.argv.includes("--color") || Boolean(process.stdout.isTTY));
 const C = useColor
   ? { reset: "\x1b[0m", bold: "\x1b[1m", dim: "\x1b[2m", red: "\x1b[31m", green: "\x1b[32m", yellow: "\x1b[33m", cyan: "\x1b[36m", bgRed: "\x1b[41;97m", bgYellow: "\x1b[43;30m", bgGreen: "\x1b[42;30m" }
   : { reset: "", bold: "", dim: "", red: "", green: "", yellow: "", cyan: "", bgRed: "", bgYellow: "", bgGreen: "" };
@@ -272,9 +274,11 @@ for (const file of files) {
 
   // 14. SHUTDOWN-01 (Ch04/Ch06): Web server listener without SIGTERM graceful shutdown
   if (isJsTs || ext === ".go" || ext === ".py") {
-    const listenMatch = text.match(/(?:\b(?:app|server)\s*\.\s*listen\s*\(|\bhttp\.ListenAndServe\s*\(|\buvicorn\.run\s*\()/);
-    if (listenMatch && !/\bSIGTERM\b|graceful|signal\.Notify|NotifyContext/i.test(text)) {
-      add("MEDIUM", "SHUTDOWN-01", "Ch04/Ch06", file, lineNumAt(text, listenMatch.index),
+    const codeNoComments = text.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*/g, "");
+    const listenMatch = codeNoComments.match(/(?:\b(?:app|server)\s*\.\s*listen\s*\(|\bhttp\.ListenAndServe\s*\(|\buvicorn\.run\s*\()/);
+    if (listenMatch && !/\bSIGTERM\b|graceful|signal\.Notify|NotifyContext/i.test(codeNoComments)) {
+      const rawMatch = text.match(/(?:\b(?:app|server)\s*\.\s*listen\s*\(|\bhttp\.ListenAndServe\s*\(|\buvicorn\.run\s*\()/);
+      add("MEDIUM", "SHUTDOWN-01", "Ch04/Ch06", file, lineNumAt(text, rawMatch ? rawMatch.index : 0),
         "HTTP server entrypoint lacks a `SIGTERM` graceful shutdown handler (causes 502 blips during K8s rolling/canary deploys).",
         "Handle SIGTERM: flip /healthz/ready to 503, call server.close() to drain in-flight requests, flush telemetry, then close DB/Redis pools.");
     }
@@ -357,9 +361,12 @@ for (const file of files) {
   // 21. CACHE-01 (WebPerf/Sec): Public CDN caching on authenticated / private API route
   if (isJsTs || isNginx || ext === ".py" || ext === ".go") {
     for (const m of text.matchAll(/Cache-Control["'`\s:,=]+[^;\n\r"']*public\b/gi)) {
-      const ctxStart = Math.max(0, m.index - 220);
-      const ctxEnd = Math.min(text.length, m.index + 220);
-      const snippet = text.slice(ctxStart, ctxEnd);
+      const before = text.slice(Math.max(0, m.index - 220), m.index);
+      // Bound context to the current route/location block so adjacent routes don't bleed in
+      const lastBoundary = Math.max(before.lastIndexOf("app."), before.lastIndexOf("router."), before.lastIndexOf("location "));
+      const localBefore = lastBoundary >= 0 ? before.slice(lastBoundary) : before;
+      const localAfter = text.slice(m.index, Math.min(text.length, m.index + 80)).split(/\n\s*\n/)[0];
+      const snippet = localBefore + localAfter;
       if (/\/api\/(?:me|account|profile|orders|user)|Set-Cookie|Authorization/i.test(snippet)) {
         add("MEDIUM", "CACHE-01", "WebPerf/Sec", file, lineNumAt(text, m.index),
           "`Cache-Control: public` configured near an authenticated/private endpoint (risk of cross-user CDN cache leak!).",
@@ -384,8 +391,57 @@ const high = findings.filter((f) => f.severity === "HIGH").length;
 const med = findings.filter((f) => f.severity === "MEDIUM").length;
 const grade = high >= 3 ? "F" : high >= 1 ? "D" : med >= 3 ? "C" : med >= 1 ? "B" : "A+";
 
+const RULE_MANUAL = {
+  "AUTH-01": "references/04-security-observability-sre.md (RFC 10017 BFF) & Blueprint #12",
+  "AUTH-02": "references/04-security-observability-sre.md (Defense-in-Depth) & Blueprint #12",
+  "SEC-01":  "references/00-git-cicd-and-engineering-workflow.md (Repo Hygiene & gitleaks) & Blueprint #14",
+  "SEC-02":  "references/07-frontend-perf-security-and-testing.md (Safe CORS) & Blueprint #21",
+  "SEC-03":  "references/07-frontend-perf-security-and-testing.md (OWASP SQLi Parameterization)",
+  "SEC-04":  "references/07-frontend-perf-security-and-testing.md (Argon2id Password Hashing)",
+  "SEC-05":  "references/07-frontend-perf-security-and-testing.md (SSRF Guard) & Blueprint #22",
+  "GW-01":   "references/02-microservices-and-mesh.md (2026 Gateway API) & Blueprint #7",
+  "GW-02":   "references/02-microservices-and-mesh.md (2026 Gateway API) & Blueprint #7",
+  "LB-01":   "references/01-foundations-and-scaling.md (LC 500 Black Hole) & Blueprint #1",
+  "DB-01":   "references/01-foundations-and-scaling.md (B+ Tree Indexes)",
+  "DB-02":   "references/00-git-cicd-and-engineering-workflow.md (Cursor Pagination) & Blueprint #17",
+  "RES-01":  "references/02-microservices-and-mesh.md (Timeouts & Circuit Breakers) & Blueprint #6",
+  "TX-01":   "references/07-frontend-perf-security-and-testing.md (No HTTP Inside SQL TX) & references/03-async-data-and-consistency.md (Outbox)",
+  "CACHE-01":"references/07-frontend-perf-security-and-testing.md (HTTP/CDN Cache-Control) & Blueprint #21",
+  "K8S-01":  "references/01-foundations-and-scaling.md (cgroup v2 Limits) & references/02-microservices-and-mesh.md",
+  "K8S-02":  "references/02-microservices-and-mesh.md (K8s Readiness) & Blueprint #16",
+  "K8S-03":  "references/02-microservices-and-mesh.md (KEDA Cold-Start Guardrail) & Blueprint #20",
+  "DOCKER-01":"references/01-foundations-and-scaling.md (JVM cgroup OOMKilled) & Blueprint #3",
+  "DOCKER-02":"references/00-git-cicd-and-engineering-workflow.md (Immutable GIT_SHA Images) & Blueprint #14",
+  "RPC-01":  "references/02-microservices-and-mesh.md (Protobuf reserved Iron Rule) & Blueprint #4",
+  "LOCK-01": "references/03-async-data-and-consistency.md (Fencing Token) & Blueprint #11",
+  "LOCK-02": "references/03-async-data-and-consistency.md (Atomic Lua Unlock) & Blueprint #19",
+  "MESH-01": "references/02-microservices-and-mesh.md (Ambient Mesh TCP 15008) & Blueprint #10",
+  "SHUTDOWN-01":"references/00-git-cicd-and-engineering-workflow.md (SIGTERM Graceful Drain) & Blueprint #16",
+  "GIT-01":  "references/00-git-cicd-and-engineering-workflow.md (3-Way Conflicts & .gitignore) & Blueprint #15"
+};
+
 if (asJson) {
   console.log(JSON.stringify({ dir: rootDir, scannedFiles: files.length, durationMs, grade, summary: { high, medium: med }, findings }, null, 2));
+} else if (aiPrompt) {
+  if (!findings.length) {
+    console.log("✓ Repo already achieved GRADE A+ (0 HIGH, 0 MEDIUM across 26 rules) — no AI remediation prompt needed.");
+  } else {
+    console.log(`<!-- Paste this prompt directly into Claude Code, Cursor, Windsurf, or Antigravity -->`);
+    console.log(`You are fixing production & OWASP audit violations detected by web-architecture-playbook.`);
+    console.log(`Current audit status: GRADE ${grade} (${high} HIGH, ${med} MEDIUM across ${files.length} files).\n`);
+    console.log(`Fix EVERY issue below in strict priority order (HIGH first, then MEDIUM). Preserve existing functionality and follow the referenced playbook manuals:\n`);
+    findings.forEach((f, idx) => {
+      const ref = RULE_MANUAL[f.ruleId] || "SKILL.md";
+      console.log(`${idx + 1}. [${f.severity}] ${f.ruleId} — \`${f.file}:${f.line}\``);
+      console.log(`   - Problem  : ${f.message}`);
+      console.log(`   - Required : ${f.fix}`);
+      console.log(`   - Reference: ${ref}`);
+    });
+    console.log(`\nVerification Contract (MANDATORY after editing):`);
+    console.log(`1. Run \`npx github:jimalik0113-coder/web-architecture-playbook audit . --strict\` and verify GRADE A+ (0 HIGH, 0 MEDIUM).`);
+    console.log(`2. Run the project's test suite to confirm zero regressions.`);
+    console.log(`3. Run \`npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "fix(security): resolve ${findings.length} production audit findings" --strict\` before committing.`);
+  }
 } else {
   const gradeBadge = grade === "A+" ? `${C.bgGreen} GRADE ${grade} ${C.reset}` : high > 0 ? `${C.bgRed} GRADE ${grade} ${C.reset}` : `${C.bgYellow} GRADE ${grade} ${C.reset}`;
   console.log(`\n${C.bold}${C.cyan}=== Production Web Repo Audit (26 Rules) ===${C.reset}  ${gradeBadge}`);

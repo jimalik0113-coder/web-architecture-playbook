@@ -2,6 +2,19 @@
 
 All notable changes to `web-architecture-playbook` are documented in this file.
 
+## [3.2.0] - 2026-12-08
+### Added
+- **Audit `--ai-prompt` Remediation Loop**: `scripts/audit-web-repo.mjs` now outputs a structured, prioritized fix prompt referencing exact `references/0x-*.md` manuals and blueprints to paste directly into Claude Code, Cursor, Windsurf, or Antigravity.
+- **Advisor Presets & Zero-Dep Interactive Wizard**: `scripts/arch-advisor.mjs` now supports `--preset startup|growth|scale` (with flag overrides) and `--interactive` (`-i`, powered by built-in `node:readline/promises`).
+- **Reproducible Benchmark Fixtures (`examples/`)**: Added `examples/vulnerable-starter` (reproducible `GRADE F`: `4 HIGH, 6 MEDIUM` in `<5 ms`) and `examples/production-ready` (`GRADE A+`, 0 findings), continuously verified by CI.
+- **Reusable GitHub Composite Action (`action.yml`) + Grade A+ Badge**: Drop-in 10-line PR audit gate publishing a Markdown Grade summary directly to `$GITHUB_STEP_SUMMARY`.
+- **Zero-Backend Interactive GitHub Pages Site (`docs/index.html`)**: Mobile-friendly live capacity & DB pool calculator, 1-click install hub, and filterable 26-rule OWASP explorer with Dark/Light theme toggle.
+- **Dual Light & Dark Theme README Visuals**: Native `<picture>` switching between `banner-dark.svg`/`banner-light.svg` and `architecture-benchmark-dark.svg`/`architecture-benchmark-light.svg`.
+
+### Fixed
+- `SHUTDOWN-01` now ignores comment-only mentions of `SIGTERM` when detecting missing graceful shutdown handlers.
+- `CACHE-01` now scopes route context to the local handler block so adjacent authenticated routes do not trigger false positives on public catalog handlers.
+
 ## [3.1.0] - 2026-12-08
 ### Added
 - **Unified Zero-Friction CLI (`bin/cli.mjs` / `wap` / `npx`)**: Exposed `web-architecture-playbook` and `wap` binaries in `package.json` with positional directory support (`npx github:jimalik0113-coder/web-architecture-playbook audit .`) and a built-in `install <antigravity|claude|cursor|project>` skill installer command.

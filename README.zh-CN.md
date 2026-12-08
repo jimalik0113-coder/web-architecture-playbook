@@ -1,31 +1,42 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Web Architecture Playbook — 让 AI 编程助手不再写出“一上线就崩”的玩具代码" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img src="./assets/banner-dark.svg" alt="Web Architecture Playbook — 让 AI 编程助手不再写出“一上线就崩”的玩具代码" width="100%"/>
+  </picture>
 </p>
 
 <p align="center">
   <strong>让 Claude Code、Cursor、Windsurf 与 Antigravity 告别“一上线就崩”的玩具代码。</strong><br/>
-  开箱即用的 2026 生产级 Web 架构 Agent Skill + 4 个零依赖 Node.js CLI：3 秒完成 26 项 OWASP 与生产审计、防 130 倍均值陷阱容量估算、零停机迁移与 Git 守卫。
+  开箱即用的 2026 生产级 Web 架构 Agent Skill + 4 个零依赖 Node.js CLI：3 秒完成 26 项 OWASP 审计、<code>--ai-prompt</code> 一键生成 AI 修复指令、交互式容量计算与 PR 自动门禁。
 </p>
 
 <p align="center">
   <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml"><img src="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.1.0-38bdf8.svg" alt="Release v3.1.0"/></a>
+  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.2.0-38bdf8.svg" alt="Release v3.2.0"/></a>
+  <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/"><img src="https://img.shields.io/badge/在线计算器-GitHub%20Pages-3FB950.svg" alt="在线交互计算器"/></a>
   <img src="https://img.shields.io/badge/dependencies-zero-a78bfa.svg" alt="零依赖"/>
   <img src="https://img.shields.io/badge/audit%20rules-26-f59e0b.svg" alt="26 条审计规则"/>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT License"/></a>
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="./SKILL.md">Agent 入口 (SKILL.md)</a> · <a href="./CONTRIBUTING.md">参与贡献</a>
+  <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/">在线互动计算器</a> · <a href="./SKILL.md">Agent 入口 (SKILL.md)</a> · <a href="./CONTRIBUTING.md">参与贡献</a>
 </p>
 
 ---
 
-### 3 秒免费体检你的项目（无需安装）
+### 3 秒免费体检你的项目 & 一键生成 AI 修复指令（无需安装）
 
 ```bash
+# 1. 扫描你的项目（或本地复现 ./examples/vulnerable-starter）
 npx github:jimalik0113-coder/web-architecture-playbook audit .
+
+# 2. 直接输出按优先级排好的 AI 修复提示词，复制喂给 Claude Code / Cursor 闭环修到 Grade A+
+npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
 ```
+
+*(手机浏览？直接打开 **[在线互动架构计算器与 26 条规则浏览器](https://jimalik0113-coder.github.io/web-architecture-playbook/)** 零命令行 5 秒体验！)*
 
 <p align="center">
   <img src="./assets/demo.gif" alt="终端实测演示：毫秒级扫描 26 项生产与 OWASP 隐患、计算 130 倍均值陷阱与连接池、通过 Grade A+ 与 Git 规范守卫" width="920"/>
@@ -48,13 +59,24 @@ npx github:jimalik0113-coder/web-architecture-playbook audit .
 
 ---
 
-## 核心工程效果与量化基准（2026 校订）
+## 核心工程效果与可复现基准（2026 校订）
 
-本 Skill 的每一条铁律均配合确定性 CLI 验证与真实系统数学模型——在 `<10 ms` 内将 AI 生成项目的隐患从 **`GRADE F`（10 项告警）清零至 `GRADE A+`**，自动预警 **130 倍突发均值陷阱**，并锚定 **`28 ms` 端到端同步延迟预算**：
+本 Skill 的每一条铁律均可在本地 3 秒复现验证——在 `<10 ms` 内将未受约束 AI 生成样本的隐患从 **`GRADE F`（4 HIGH, 6 MEDIUM）清零至 `GRADE A+`**，自动预警 **130 倍突发均值陷阱**，并锚定 **`28 ms` 端到端同步延迟预算**：
 
 <p align="center">
-  <img src="./assets/architecture-benchmark.svg" alt="核心工程效果与基准：(a) 26 条自动审计 GRADE F 到 A+，(b) 195 万 DAU 130 倍均值陷阱，(c) 28ms 端到端同步延迟预算" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-benchmark-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-benchmark-light.svg" />
+    <img src="./assets/architecture-benchmark-dark.svg" alt="核心工程效果与基准：(a) 26 条自动审计 GRADE F 到 A+，(b) 195 万 DAU 130 倍均值陷阱，(c) 28ms 端到端同步延迟预算" width="100%"/>
+  </picture>
 </p>
+
+**一行命令本地复现 `GRADE F (10) → GRADE A+ (0)` 样本对比**：
+
+```bash
+npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/vulnerable-starter
+npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/production-ready --strict
+```
 
 ---
 
@@ -76,19 +98,45 @@ git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git ~/.
 ## 4 个零依赖 CLI 工具速查
 
 ```bash
-# 1. 26 项 OWASP 与生产反模式审计（--strict 遇 HIGH 报错退出码 1，可直接接入 CI）
+# 1. 26 项 OWASP 与生产审计 + --ai-prompt 自动生成 AI 修复指令
 npx github:jimalik0113-coder/web-architecture-playbook audit . --strict
+npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
 
-# 2. 四阶段防过度设计选型 + 峰值 QPS / 数据库连接池 / 布隆内存 / SLO 错误预算计算
-npx github:jimalik0113-coder/web-architecture-playbook advisor \
-  --dau 200000 --burst-pct 10 --burst-sec 10 --retry-mult 3 \
-  --team 12 --replicas 20 --db-max-conns 200 --bloom-items 5000000 --slo 99.95
+# 2. 开箱预设档位（startup | growth | scale）或零依赖交互问答向导
+npx github:jimalik0113-coder/web-architecture-playbook advisor --preset growth
+npx github:jimalik0113-coder/web-architecture-playbook advisor --interactive
 
 # 3. 一键脚手架生产基线（.gitignore / .env.example / PR 核查模板 / CI+gitleaks / 固定版本非 root Dockerfile）
 npx github:jimalik0113-coder/web-architecture-playbook scaffold ./my-app --stack node --dry-run
 
 # 4. 提交与 PR 前置 Git 守卫（拦截 main 直推、校验 Conventional Commits、冲突标记、暂存区密钥/.env）
 npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
+```
+
+---
+
+## 10 行 GitHub Action 守卫每次 PR + Grade A+ 自传播徽章
+
+将以下配置放入 `.github/workflows/wap-audit.yml`，自动对每个 PR 输出 Markdown 评级报告并在出现 `HIGH` 风险时拦停合入：
+
+```yaml
+name: Production Architecture Audit
+on: [pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jimalik0113-coder/web-architecture-playbook@v3.2.0
+        with:
+          path: "."
+          strict: "true"
+```
+
+通过 `--strict` 拿到 **Grade A+** 后，欢迎将以下徽章贴到你的项目 README：
+
+```markdown
+[![Web Architecture Grade A+](https://img.shields.io/badge/Web%20Arch%20Audit-Grade%20A%2B-3FB950.svg)](https://github.com/jimalik0113-coder/web-architecture-playbook)
 ```
 
 ---
