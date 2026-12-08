@@ -1,115 +1,168 @@
-# Web Architecture Playbook (2026 · Agent Skill)
+<p align="center">
+  <img src="./assets/banner.svg" alt="Web Architecture Playbook — Stop AI coding assistants from shipping toy demos that break in production" width="100%"/>
+</p>
 
-[![Node >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-blue.svg)](#cli-toolkit)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+<p align="center">
+  <strong>Stop Claude Code, Cursor, Windsurf &amp; Antigravity from shipping toy demos that break in production.</strong><br/>
+  Drop-in 2026 Agent Skill + 4 zero-dependency Node.js CLIs for 26-rule OWASP &amp; production audits, capacity math, zero-downtime DB migrations, and safe Git/CI workflows.
+</p>
 
-An open-source, **2026-calibrated production website & backend engineering Agent Skill** that teaches AI coding agents (Antigravity, Claude Code, Cursor, Codex, OpenCode, Windsurf) how to design, scaffold, secure, test, commit, deploy, scale, and troubleshoot real production web applications — from a single-server MVP monolith to a 1M+ DAU cloud-native platform.
+<p align="center">
+  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml"><img src="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.1.0-38bdf8.svg" alt="Release v3.1.0"/></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0-34d399.svg" alt="Node >= 18"/></a>
+  <img src="https://img.shields.io/badge/dependencies-zero-a78bfa.svg" alt="Zero Dependencies"/>
+  <img src="https://img.shields.io/badge/audit%20rules-26-f59e0b.svg" alt="26 Audit Rules"/>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT License"/></a>
+</p>
 
-> **中文简介**：这是一套可直接安装给各类 AI 编程助手的**全生命周期生产级建站与后端架构 Skill（2026 校订版）**。涵盖防过度设计四阶段选型、Git 协作与 Conventional Commits、CI/CD 不可变镜像与灰度回滚、零停机数据库迁移、OWASP 安全与 RFC 10017 BFF 认证、HTTP/CDN 缓存与 Core Web Vitals、MySQL/PgBouncer/Redis/布隆过滤器、Docker 8 类 Namespace/K8s/KEDA/Gateway API、熔断/舱壁/Outbox/Saga/围栏令牌分布式锁、OpenTelemetry LGTM 可观测性、5 套高危故障 Runbook、**25 份生产配置蓝图**以及 **4 个零依赖自动化 CLI 工具**。
-
----
-
-## Why This Skill Exists
-
-Most AI coding agents either **over-engineer a 500-DAU MVP into microservices + Kafka** OR **ship subtle production timebombs**:
-- Storing JWTs in `localStorage` instead of **IETF RFC 10017 BFF** / `HttpOnly; Secure; SameSite` cookies
-- Committing straight to `main`, rebasing shared branches, or deploying mutable `:latest` Docker images
-- Deploying retired community `kubernetes/ingress-nginx` (archived read-only `2026-03-24`) instead of **Gateway API**
-- Sizing servers by daily average QPS instead of **burst peak × retries** (the 130× Mean Trap)
-- Trusting bare Redis locks under STW GC pauses instead of **Monotonic Fencing Tokens + DB `UNIQUE INDEX`**
-- Holding SQL transactions open across external HTTP calls, or leaking authenticated JSON via `Cache-Control: public`
-
-This skill gives agents **progressive-disclosure manuals** (`SKILL.md` + 8 focused references) paired with **4 executable zero-dependency verification CLIs** so production standards are enforced automatically — not just suggested.
+<p align="center">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./SKILL.md">Agent Entrypoint (SKILL.md)</a> · <a href="./CONTRIBUTING.md">Contribute a Rule</a>
+</p>
 
 ---
 
-## Quick Install (Works Across AI Coding Agents)
-
-Clone into your agent's skill directory (requires only **Node.js v18+**, zero `npm install`):
+### Try It On Your Own Repo in 3 Seconds (Zero Install)
 
 ```bash
-# Antigravity (global)
-git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git ~/.gemini/config/skills/web-architecture-playbook
+npx github:jimalik0113-coder/web-architecture-playbook audit .
+```
 
-# Antigravity / Open Agent Skills (project-local, shared with team via Git)
-git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git .agents/skills/web-architecture-playbook
+<p align="center">
+  <img src="./assets/demo.gif" alt="Live terminal demo: auditing an AI-generated web app in milliseconds, catching the 130x Mean Trap, and passing Grade A+ with Git hygiene checks" width="920"/>
+</p>
 
-# Claude Code (global)
+---
+
+## Why This Exists: Raw AI Output vs. With This Skill
+
+AI coding assistants are fantastic at generating plausible demos — and notorious for shipping subtle production timebombs (or over-engineering a 500-DAU MVP into microservices + Kafka). Dumping a 50 KB prompt into context degrades model reasoning; instead, this skill uses **Progressive Disclosure** (`SKILL.md` + 8 focused on-demand manuals) paired with **4 executable verification CLIs** that enforce production invariants deterministically.
+
+| Production Concern | Default AI Output (Breaks in Prod) | With Web Architecture Playbook |
+| :--- | :--- | :--- |
+| **Browser Auth** | Stores long-lived JWT in `localStorage` (1-line XSS theft) | **IETF RFC 10017 BFF** (`HttpOnly; Secure; SameSite=Lax`) + PKCE + CSRF + CSP |
+| **DB Schema Changes** | `ALTER TABLE DROP/RENAME` locks tables & crashes live `v1` pods | **3-Release Expand-and-Contract** zero-downtime migrations + cursor pagination |
+| **Concurrency & Locks** | Bare Redis `SET NX` + `DEL` (fails STW GC pauses → double-booking) | **etcd Lease + Monotonic Fencing Token** (`WHERE last_token < ?`) + `UNIQUE INDEX` |
+| **2026 K8s Ingress** | Retired community `kubernetes/ingress-nginx` (`2026-03-24`) + snippets | **Kubernetes Gateway API** (`Gateway` TLS/whitelist + namespace `HTTPRoute` canary) |
+| **Capacity & DB Pools** | Sizes by daily mean QPS (`451 QPS`) & opens `100` DB conns/pod | Exposes **130× Mean Trap** (`58,500 peak QPS`), **PgBouncer pool math**, `5.71 MB` Bloom |
+| **Git & Releases** | Commits to `main`, deploys `:latest`, zero graceful shutdown | Protected branches, **Conventional Commits**, `gitleaks`, `GIT_SHA` images, **`SIGTERM` drain** |
+
+---
+
+## How Agents Use It (Zero Context Bloat)
+
+```mermaid
+flowchart LR
+  A["1. Size & Stage\narch-advisor.mjs"] --> B["2. Scaffold Baseline\nscaffold-web-baseline.mjs"]
+  B --> C["3. Load 1-2 Manuals\nSKILL.md Routing Table"]
+  C --> D["4. Audit 26 Rules\naudit-web-repo.mjs --strict"]
+  D --> E["5. Pre-Commit Guard\ngit-hygiene-check.mjs --strict"]
+```
+
+---
+
+## 1-Command Installation (Claude Code · Cursor · Antigravity · Windsurf · Codex)
+
+```bash
+# Option A: Install directly via npx (copies SKILL.md, references/, scripts/, bin/)
+npx github:jimalik0113-coder/web-architecture-playbook install claude       # ~/.claude/skills/
+npx github:jimalik0113-coder/web-architecture-playbook install cursor       # .cursor/skills/
+npx github:jimalik0113-coder/web-architecture-playbook install antigravity  # ~/.gemini/config/skills/
+npx github:jimalik0113-coder/web-architecture-playbook install project      # .agents/skills/ (team Git)
+
+# Option B: Clone directly via Git (requires only Node.js >= 18, zero npm install)
 git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git ~/.claude/skills/web-architecture-playbook
-
-# Cursor (project-local)
-git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git .cursor/skills/web-architecture-playbook
 ```
 
-Once installed, the agent auto-discovers [SKILL.md](./SKILL.md) via progressive disclosure whenever you build, scale, harden, review, commit, or debug a website.
+Once installed, your coding agent automatically activates [SKILL.md](./SKILL.md) whenever you architect, build, harden, review, commit, or debug a web application.
 
 ---
 
-## Included CLI Toolkit (Zero External Dependencies)
+## 4 Zero-Dependency CLI Tools
 
-Every script runs with bare `node` (Node v18+) and supports `--help` and `--json`:
-
-### 1. Architecture & Capacity Sizing Advisor (`scripts/arch-advisor.mjs`)
-Selects Stage 1–4, detects burst **Mean Traps**, sizes **DB connection pools / PgBouncer**, computes **Bloom filter RAM**, and calculates monthly **SLO error budgets**:
+Every CLI supports `--help`, `--json`, `--strict`, and runs with bare **Node.js >= 18** (`wap` / `web-architecture-playbook` / `node scripts/*.mjs`):
 
 ```bash
-node scripts/arch-advisor.mjs \
+# 1. Audit any web repo against 26 OWASP & production rules (exits 1 on HIGH in --strict mode)
+npx github:jimalik0113-coder/web-architecture-playbook audit . --strict
+
+# 2. Pick Stage 1–4, detect the Mean Trap, size DB connection pools, Bloom RAM & SLO budget
+npx github:jimalik0113-coder/web-architecture-playbook advisor \
   --dau 200000 --burst-pct 10 --burst-sec 10 --retry-mult 3 \
-  --team 12 --replicas 16 --db-max-conns 200 \
-  --bloom-items 5000000 --slo 99.95
-```
+  --team 12 --replicas 20 --db-max-conns 200 --bloom-items 5000000 --slo 99.95
 
-### 2. Production Baseline Scaffolder (`scripts/scaffold-web-baseline.mjs`)
-Bootstraps `.gitignore`, `.env.example`, `.github/pull_request_template.md`, `.github/workflows/ci.yml` (`gitleaks` secret scan + `GIT_SHA` immutable image), and a pinned non-root `Dockerfile` (`node` | `python` | `go` | `java`):
+# 3. Scaffold .gitignore, .env.example, PR checklist, CI+gitleaks & pinned non-root Dockerfile
+npx github:jimalik0113-coder/web-architecture-playbook scaffold ./my-app --stack node --dry-run
 
-```bash
-node scripts/scaffold-web-baseline.mjs --dir /path/to/my-web-app --stack node --dry-run
-node scripts/scaffold-web-baseline.mjs --dir /path/to/my-web-app --stack node
-```
-
-### 3. Production & OWASP Repo Auditor — 26 Rules (`scripts/audit-web-repo.mjs`)
-Scans any web repo for 26 real-world production & OWASP traps (auth cookies/`localStorage`, hardcoded secrets, CORS wildcard+credentials, SQLi interpolation, weak password hashing, SSRF, private-route public caching, HTTP inside DB transactions, `LIKE '%...'`, deep `OFFSET`/`SELECT *`, missing `fetch` timeouts, `SIGTERM` graceful shutdown, Nginx `least_conn` without `max_fails`, retired `ingress-nginx` snippets, `:latest` images, Java `MaxRAMPercentage`, K8s limits/readiness, KEDA sync scale-to-zero, Protobuf `reserved`, Ambient Mesh `15008`, Redis lock Fencing Token & Lua unlock, merge conflicts):
-
-```bash
-node scripts/audit-web-repo.mjs --dir /path/to/my-web-app --strict
-```
-
-### 4. Git Collaboration & Pre-PR Hygiene Guard (`scripts/git-hygiene-check.mjs`)
-Run before `git commit` or opening a PR to block direct `main` commits, validate **Conventional Commits** (`--msg` + history), catch leftover merge conflict markers, block staged `.env`/private keys/hardcoded secrets/`>2MB` blobs, check `.gitignore`, and warn against rebasing shared upstream branches:
-
-```bash
-node scripts/git-hygiene-check.mjs --dir /path/to/my-web-app --msg "feat(orders): add Idempotency-Key guard" --strict
+# 4. Pre-commit & pre-PR Git guard (branch, Conventional Commits, conflicts, staged secrets, .gitignore)
+npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
 ```
 
 ---
 
-## Knowledge Architecture (Progressive Disclosure)
+## Progressive-Disclosure Knowledge Map
+
+<details open>
+<summary><strong>8 Focused Manuals + 25 Production Blueprints (click to collapse)</strong></summary>
 
 | File | Coverage |
 | :--- | :--- |
 | [SKILL.md](./SKILL.md) | Agent entrypoint: 5-step execution loop, 4-stage anti-overengineering matrix, 16 Iron Rules, task routing table |
-| [references/00-git-cicd-and-engineering-workflow.md](./references/00-git-cicd-and-engineering-workflow.md) | Git DAG, Conventional Commits, `merge` vs `rebase`, 3-way conflicts, PR/CR rubric, CI/CD Canary (`5xx > 1.5%`), Expand-and-Contract DB migrations, cursor pagination, `Idempotency-Key`, `SIGTERM` shutdown |
-| [references/01-foundations-and-scaling.md](./references/01-foundations-and-scaling.md) | Hardware latency hierarchy, B+ trees, Nginx `least_conn` & PEWMA formula, Primary/Replica lag, Cache-Aside, Bloom & CBF ghost-delete trap, Linux 8 Namespaces & `cgroup v2` |
-| [references/02-microservices-and-mesh.md](./references/02-microservices-and-mesh.md) | Outer HTTP/JSON vs inner gRPC/Protobuf wire math (`reserved`), K8s reconciliation loop, KEDA + Cron pre-warming, Circuit Breaker exact state machine, Gateway API (2026), Sidecar vs Ambient Mesh (`15008`) vs Cilium eBPF |
-| [references/03-async-data-and-consistency.md](./references/03-async-data-and-consistency.md) | Kafka/MQ peak shaving & lag triage, TiDB (`256/384 MiB` + TiFlash `ReadIndex`), PostgreSQL RLS, Transactional Outbox (`FOR UPDATE SKIP LOCKED`/Debezium), 3-Phase Saga, etcd Monotonic Fencing Token + Lua unlock |
+| [references/00-git-cicd-and-engineering-workflow.md](./references/00-git-cicd-and-engineering-workflow.md) | Git DAG, Conventional Commits, `merge` vs `rebase`, 3-way conflicts, PR/CR rubric, CI/CD Canary (`5xx > 1.5%`), Expand-and-Contract DB migrations, cursor pagination, `Idempotency-Key`, `SIGTERM` drain |
+| [references/01-foundations-and-scaling.md](./references/01-foundations-and-scaling.md) | Latency hierarchy, B+ trees, Nginx `least_conn` & PEWMA formula, Primary/Replica lag, Cache-Aside, Bloom & CBF ghost-delete trap, Linux 8 Namespaces & `cgroup v2` |
+| [references/02-microservices-and-mesh.md](./references/02-microservices-and-mesh.md) | Outer HTTP/JSON vs inner gRPC/Protobuf wire math (`reserved`), K8s reconciliation loop, KEDA + Cron pre-warming, Circuit Breaker exact state machine, Gateway API (2026), Sidecar vs Ambient (`15008`) vs Cilium eBPF |
+| [references/03-async-data-and-consistency.md](./references/03-async-data-and-consistency.md) | Kafka/MQ peak shaving & lag triage, TiDB (`256/384 MiB` + TiFlash `ReadIndex`), PostgreSQL RLS, Transactional Outbox (`FOR UPDATE SKIP LOCKED`/Debezium), 3-Phase Saga, etcd Fencing Token + Lua unlock |
 | [references/04-security-observability-sre.md](./references/04-security-observability-sre.md) | IETF RFC 10017 BFF vs TMB vs BBOC, SPIFFE/SPIRE mTLS, OpenTelemetry + Grafana LGTM (`Exemplars`, RED/USE, Linux 100ms CFS Throttling), `~28 ms` sync latency budget, 130× Mean Trap, SLO/Chaos/FinOps |
-| [references/05-incident-runbooks.md](./references/05-incident-runbooks.md) | 5 step-by-step ICS outage playbooks (`504` avalanche, MySQL `ERROR 1040`, dual-write loss, concurrent oversell, Ingress/15008 outage) |
-| [references/06-production-configs.md](./references/06-production-configs.md) | **25 copy-ready production blueprints** (Nginx, Cache-Aside, Docker, Protobuf, KEDA, Resilience4j, Gateway API, Outbox SQL, OTel Tail Sampling, Ambient `NetworkPolicy`, Fencing Token SQL, BFF Cookie, Chaos Mesh, GitHub Actions CI/CD, `.gitignore`/PR template, `SIGTERM` + `Idempotency-Key`, Expand-and-Contract + Cursor SQL, PostgreSQL RLS, Redis Lua unlock, Security Headers/CORS, SSRF Guard, PgBouncer, `k6` Spike Test, RFC 9457 Problem Details) |
-| [references/07-frontend-perf-security-and-testing.md](./references/07-frontend-perf-security-and-testing.md) | HTTP/CDN `Cache-Control` matrix, Core Web Vitals (`LCP/INP/CLS`), OWASP practical hardening (SQLi/IDOR/SSRF/CORS/Argon2id/uploads/headers), DB connection pool math, No-HTTP-in-TX rule, PITR restore drills & Testing Pyramid |
+| [references/05-incident-runbooks.md](./references/05-incident-runbooks.md) | 5 step-by-step ICS outage playbooks (`504` avalanche, MySQL `ERROR 1040`, dual-write loss, concurrent oversell, Ingress/15008 break) |
+| [references/06-production-configs.md](./references/06-production-configs.md) | **25 copy-ready blueprints**: Nginx, Cache-Aside, Docker, Protobuf, KEDA, Resilience4j, Gateway API, Outbox SQL, OTel Tail Sampling, Ambient `NetworkPolicy`, Fencing Token SQL, BFF Cookie, Chaos Mesh, GitHub Actions CI/CD, `.gitignore`/PR template, `SIGTERM` + `Idempotency-Key`, Expand-Contract + Cursor SQL, PostgreSQL RLS, Redis Lua unlock, Security Headers/CORS, SSRF Guard, PgBouncer, `k6` Spike Test, RFC 9457 Problem Details |
+| [references/07-frontend-perf-security-and-testing.md](./references/07-frontend-perf-security-and-testing.md) | HTTP/CDN `Cache-Control` matrix, Core Web Vitals (`LCP/INP/CLS`), OWASP hardening (SQLi/IDOR/SSRF/CORS/Argon2id/uploads/headers), DB connection pool math, No-HTTP-in-TX rule, PITR restore drills & Testing Pyramid |
+
+</details>
+
+<details>
+<summary><strong>All 26 Automated Audit Rules in <code>audit-web-repo.mjs</code> (click to expand)</strong></summary>
+
+| Rule ID | Severity | What It Catches |
+| :--- | :---: | :--- |
+| `AUTH-01` | HIGH | JWT / auth token persisted in `localStorage` / `sessionStorage` (BBOC anti-pattern) |
+| `AUTH-02` | HIGH | `Set-Cookie` / `res.cookie()` missing `HttpOnly` or `SameSite` |
+| `SEC-01` | HIGH | Hardcoded AWS keys, private keys, or API secrets committed to repo |
+| `SEC-02` | HIGH | Dangerous CORS `*` or blind `req.headers.origin` reflection with `credentials: true` |
+| `SEC-03` | HIGH | SQL Injection via template literal `${...}` or Python `f"..."` inside `.query()` / `.execute()` |
+| `SEC-04` | HIGH | Weak password hashing (`MD5`, `SHA-1`, or raw `SHA-256`) |
+| `SEC-05` | MEDIUM | Raw user-supplied URL passed to `fetch`/`axios`/`requests` without SSRF IP guard |
+| `GW-01` | HIGH | Dangerous `ingress-nginx` snippet annotations (community repo retired `2026-03-24`) |
+| `GW-02` | MEDIUM | Legacy `Ingress` targeting `ingressClassName: nginx` instead of Gateway API |
+| `LB-01` | MEDIUM | Nginx `least_conn` upstream missing `max_fails`/`fail_timeout` (500 black-hole trap) |
+| `DB-01` | MEDIUM | Leading-wildcard `LIKE '%...'` full-table scan |
+| `DB-02` | MEDIUM | Deep `OFFSET` pagination or `SELECT * FROM` in production queries |
+| `RES-01` | MEDIUM | Outbound `fetch()` missing `AbortSignal.timeout()` / explicit timeout |
+| `TX-01` | MEDIUM | External HTTP call inside an active SQL transaction (`$transaction` / `.transaction`) |
+| `CACHE-01` | MEDIUM | `Cache-Control: public` near authenticated/private API routes (`/api/me`, `Set-Cookie`) |
+| `K8S-01` / `K8S-02` | MEDIUM | Kubernetes `Deployment` missing `resources.limits` or `readinessProbe` |
+| `K8S-03` | MEDIUM | KEDA `ScaledObject` setting `minReplicaCount: 0` on a synchronous user-facing API |
+| `DOCKER-01` | MEDIUM | Java `Dockerfile` missing `-XX:MaxRAMPercentage` (cgroup v2 OOMKilled risk) |
+| `DOCKER-02` | MEDIUM | Mutable `:latest` image tag in `Dockerfile` or K8s manifest |
+| `RPC-01` | HIGH | Protobuf message with field-number gaps missing `reserved` lock |
+| `LOCK-01` / `LOCK-02` | MEDIUM | Redis lock without DB Fencing Token guard, or unsafe bare `del()` unlock without Lua check |
+| `MESH-01` | HIGH | `NetworkPolicy` alongside Istio Ambient/ztunnel missing TCP `15008` (HBONE) |
+| `SHUTDOWN-01` | MEDIUM | HTTP server entrypoint missing `SIGTERM` graceful shutdown handler |
+| `GIT-01` | HIGH | Leftover merge conflict markers (`<<<<<<<`) or `.env` unprotected by `.gitignore` |
+
+</details>
 
 ---
 
-## Verify Locally
-
-Run the built-in self-test suite (verifies all 4 CLIs, all 26 audit rules, 0 false positives on clean code, real Git repo checks, scaffold output validation, portability check, and all internal Markdown links):
+## Verify Locally & Contribute
 
 ```bash
-npm test
-# or directly:
-node test/run-tests.mjs
+git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git
+cd web-architecture-playbook
+npm test   # Runs 110+ assertions across all 4 CLIs, 26 audit rules, 4 stacks, and link integrity
 ```
+
+Run `audit` on your own web repo — spotted a production failure mode we didn't cover yet? **PRs for Rule #27+ are warmly welcomed!** See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-[MIT](./LICENSE) — free to adopt, fork, and bundle into personal or commercial agent workflows.
+[MIT](./LICENSE) — free to adopt, fork, and ship across personal and commercial AI agent workflows.

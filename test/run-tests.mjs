@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
+const CLI = path.join(ROOT, "bin", "cli.mjs");
 const ADVISOR = path.join(ROOT, "scripts", "arch-advisor.mjs");
 const SCAFFOLD = path.join(ROOT, "scripts", "scaffold-web-baseline.mjs");
 const AUDITOR = path.join(ROOT, "scripts", "audit-web-repo.mjs");
@@ -58,6 +59,9 @@ try {
   const docFiles = [
     path.join(ROOT, "SKILL.md"),
     path.join(ROOT, "README.md"),
+    path.join(ROOT, "README.zh-CN.md"),
+    path.join(ROOT, "CONTRIBUTING.md"),
+    path.join(ROOT, "bin", "cli.mjs"),
     ...fs.readdirSync(path.join(ROOT, "references")).map((f) => path.join(ROOT, "references", f)),
     ...fs.readdirSync(path.join(ROOT, "scripts")).map((f) => path.join(ROOT, "scripts", f))
   ];
@@ -66,12 +70,26 @@ try {
     const txt = fs.readFileSync(f, "utf8");
     assert(!BAD_LOCAL_PATH.test(txt), `No hardcoded local user path in ${path.relative(ROOT, f)}`);
     if (f.endsWith(".md")) {
-      for (const m of txt.matchAll(/\[[^\]]+\]\((\.\.?\/[^)#\s]+)/g)) {
+      for (const m of txt.matchAll(/(?:\[[^\]]+\]\(|src=")(\.\.?\/[^)#"\s]+)/g)) {
         const target = path.resolve(path.dirname(f), m[1]);
-        assert(fs.existsSync(target), `Link ${m[1]} in ${path.relative(ROOT, f)} exists`);
+        assert(fs.existsSync(target), `Link/Asset ${m[1]} in ${path.relative(ROOT, f)} exists`);
       }
     }
   }
+
+  // ===== 1b. Unified bin/cli.mjs Tests =====
+  console.log("\n[1b] Testing unified bin/cli.mjs (npx entrypoint & skill installer) ...");
+  const cliHelp = runNode(CLI, ["--help"]);
+  assert(cliHelp.code === 0 && /Commands:/i.test(cliHelp.stdout), "bin/cli.mjs --help prints Commands");
+  const cliVer = runNode(CLI, ["--version"]);
+  assert(cliVer.code === 0 && /^3\.\d+\.\d+/.test(cliVer.stdout.trim()), `bin/cli.mjs --version prints semver (${cliVer.stdout.trim()})`);
+  const cliUnknown = runNode(CLI, ["not-a-command"]);
+  assert(cliUnknown.code === 1, "bin/cli.mjs exits 1 on unknown command");
+  const instTarget = path.join(tmpBase, "installed-skill");
+  const cliInstDry = runNode(CLI, ["install", "project", "--dir", instTarget, "--dry-run"]);
+  assert(cliInstDry.code === 0 && !fs.existsSync(instTarget), "cli install --dry-run creates no directory");
+  const cliInstReal = runNode(CLI, ["install", "project", "--dir", instTarget]);
+  assert(cliInstReal.code === 0 && fs.existsSync(path.join(instTarget, "SKILL.md")) && fs.existsSync(path.join(instTarget, "bin", "cli.mjs")), "cli install copies SKILL.md, references, scripts, and bin");
 
   // ===== 2. --help Support Across All 4 CLI Tools =====
   console.log("\n[2] Checking --help across all 4 CLI scripts ...");
@@ -179,9 +197,11 @@ try {
   ].join("\n"));
   fs.writeFileSync(path.join(badDir, "order.proto"), "syntax = \"proto3\";\nmessage Order { string id = 1; string sku = 3; }\n");
 
-  const audBad = runNode(AUDITOR, ["--dir", badDir, "--json", "--strict"]);
-  assert(audBad.code === 1, "Buggy repo exits 1 in --strict mode");
+  const audBad = runNode(CLI, ["audit", badDir, "--json", "--strict"]);
+  assert(audBad.code === 1, "Buggy repo exits 1 in --strict mode via unified CLI positional dir");
   const badRes = JSON.parse(audBad.stdout);
+  assert(badRes.grade === "F" && typeof badRes.durationMs === "number", `Buggy repo reports Grade F and durationMs (${badRes.durationMs}ms)`);
+  assert(badRes.findings[0].severity === "HIGH", "Findings are sorted HIGH severity first");
   const hitRules = new Set(badRes.findings.map((f) => f.ruleId));
   const expected26 = [
     "AUTH-01", "AUTH-02", "SEC-01", "SEC-02", "SEC-03", "SEC-04", "SEC-05",

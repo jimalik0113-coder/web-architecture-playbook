@@ -17,21 +17,38 @@ Usage:
   node scripts/audit-web-repo.mjs --dir <repo-path> [options]
 
 Options:
-  --dir <path>   Repository directory to scan (default: current directory)
+  --dir <path>   Repository directory to scan (default: current directory; positional arg also supported)
   --json         Output machine-readable JSON report
   --strict       Exit with code 1 if any HIGH severity finding is detected
+  --color        Force ANSI colorized terminal output
+  --no-color     Disable ANSI colors
   --help, -h     Show this help message
 `);
   process.exit(0);
 }
 
+const t0 = performance.now();
+
 function arg(name, fallback) {
   const i = process.argv.indexOf(name);
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
-const rootDir = path.resolve(arg("--dir", process.cwd()));
+function positionalDir() {
+  const skipNext = new Set(["--dir"]);
+  for (let i = 2; i < process.argv.length; i++) {
+    const tok = process.argv[i];
+    if (skipNext.has(tok)) { i++; continue; }
+    if (!tok.startsWith("-")) return tok;
+  }
+  return null;
+}
+const rootDir = path.resolve(arg("--dir", positionalDir() || process.cwd()));
 const asJson = process.argv.includes("--json");
 const strict = process.argv.includes("--strict");
+const useColor = !asJson && !process.argv.includes("--no-color") && !process.env.NO_COLOR && (process.argv.includes("--color") || Boolean(process.stdout.isTTY));
+const C = useColor
+  ? { reset: "\x1b[0m", bold: "\x1b[1m", dim: "\x1b[2m", red: "\x1b[31m", green: "\x1b[32m", yellow: "\x1b[33m", cyan: "\x1b[36m", bgRed: "\x1b[41;97m", bgYellow: "\x1b[43;30m", bgGreen: "\x1b[42;30m" }
+  : { reset: "", bold: "", dim: "", red: "", green: "", yellow: "", cyan: "", bgRed: "", bgYellow: "", bgGreen: "" };
 
 if (!fs.existsSync(rootDir)) {
   console.error(`Directory not found: ${rootDir}`);
@@ -361,21 +378,27 @@ for (const file of files) {
   }
 }
 
+findings.sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "HIGH" ? -1 : 1));
+const durationMs = Math.max(1, Math.round(performance.now() - t0));
 const high = findings.filter((f) => f.severity === "HIGH").length;
 const med = findings.filter((f) => f.severity === "MEDIUM").length;
+const grade = high >= 3 ? "F" : high >= 1 ? "D" : med >= 3 ? "C" : med >= 1 ? "B" : "A+";
 
 if (asJson) {
-  console.log(JSON.stringify({ dir: rootDir, scannedFiles: files.length, summary: { high, medium: med }, findings }, null, 2));
+  console.log(JSON.stringify({ dir: rootDir, scannedFiles: files.length, durationMs, grade, summary: { high, medium: med }, findings }, null, 2));
 } else {
-  console.log(`\n=== Production Web Repo Audit: ${rootDir} ===`);
-  console.log(`Scanned ${files.length} files | Findings: ${high} HIGH, ${med} MEDIUM`);
+  const gradeBadge = grade === "A+" ? `${C.bgGreen} GRADE ${grade} ${C.reset}` : high > 0 ? `${C.bgRed} GRADE ${grade} ${C.reset}` : `${C.bgYellow} GRADE ${grade} ${C.reset}`;
+  console.log(`\n${C.bold}${C.cyan}=== Production Web Repo Audit (26 Rules) ===${C.reset}  ${gradeBadge}`);
+  console.log(`${C.dim}Target : ${rootDir}${C.reset}`);
+  console.log(`Scanned ${C.bold}${files.length}${C.reset} files in ${C.bold}${durationMs} ms${C.reset} | Findings: ${high > 0 ? C.red : C.green}${high} HIGH${C.reset}, ${med > 0 ? C.yellow : C.green}${med} MEDIUM${C.reset}`);
   if (!findings.length) {
-    console.log("✓ No Ch00–Ch16 production anti-patterns detected.");
+    console.log(`\n${C.green}✓ All 26 OWASP & production readiness checks passed.${C.reset}`);
   } else {
     for (const f of findings) {
-      console.log(`\n[${f.severity}] ${f.ruleId} (${f.lesson}) — ${f.file}:${f.line}`);
-      console.log(`  Issue: ${f.message}`);
-      console.log(`  Fix  : ${f.fix}`);
+      const sev = f.severity === "HIGH" ? `${C.bgRed} HIGH ${C.reset}` : `${C.bgYellow} MED  ${C.reset}`;
+      console.log(`\n${sev} ${C.bold}${f.ruleId}${C.reset} ${C.dim}(${f.lesson})${C.reset} — ${C.cyan}${f.file}:${f.line}${C.reset}`);
+      console.log(`  ${C.bold}Issue:${C.reset} ${f.message}`);
+      console.log(`  ${C.green}Fix  :${C.reset} ${f.fix}`);
     }
   }
   console.log("");

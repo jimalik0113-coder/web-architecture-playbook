@@ -2,6 +2,13 @@
 
 All notable changes to `web-architecture-playbook` are documented in this file.
 
+## [3.1.0] - 2026-12-08
+### Added
+- **Unified Zero-Friction CLI (`bin/cli.mjs` / `wap` / `npx`)**: Exposed `web-architecture-playbook` and `wap` binaries in `package.json` with positional directory support (`npx github:jimalik0113-coder/web-architecture-playbook audit .`) and a built-in `install <antigravity|claude|cursor|project>` skill installer command.
+- **High-Contrast Visual Assets (`assets/`)**: Added vector hero banner (`assets/banner.svg`), 1280×640 GitHub Social Preview (`assets/social-preview.png`), real CLI terminal screenshot (`assets/audit-demo.png`), animated terminal demo GIF (`assets/demo.gif`), and Charm VHS script (`assets/demo.tape`).
+- **High-Conversion Bilingual Docs**: Rewrote `README.md` with a 5-second visual hero, Before/After comparison table, Mermaid workflow diagram, and collapsible rule catalog; added full Chinese `README.zh-CN.md` and `CONTRIBUTING.md`.
+- **Upgraded Audit CLI UX**: Added HIGH-first severity sorting, millisecond timing, letter grades (`A+` through `F`), and `NO_COLOR`-compliant ANSI terminal highlighting in `scripts/audit-web-repo.mjs`.
+
 ## [3.0.0] - 2026-12-08
 ### Added
 - **Cross-Platform Open-Source Portability**: Removed all machine-specific absolute paths from `SKILL.md`; added multi-agent installation guide (`README.md`), MIT `LICENSE`, `package.json`, `.gitignore`, `.github/workflows/ci.yml`, and built-in automated test suite (`test/run-tests.mjs`).

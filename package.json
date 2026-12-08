@@ -1,9 +1,31 @@
 {
   "name": "web-architecture-playbook",
-  "version": "3.0.0",
-  "description": "2026-calibrated end-to-end production website & backend engineering Agent Skill with 8 progressive-disclosure manuals, 25 production blueprints, and 4 zero-dependency verification CLIs.",
+  "version": "3.1.0",
+  "description": "Stop Cursor & Claude Code from shipping toy demos that break in production. Drop-in Agent Skill + 4 zero-dep CLIs for 26-rule OWASP audits, zero-downtime DB migrations & production web architecture.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/jimalik0113-coder/web-architecture-playbook#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jimalik0113-coder/web-architecture-playbook.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jimalik0113-coder/web-architecture-playbook/issues"
+  },
+  "bin": {
+    "web-architecture-playbook": "./bin/cli.mjs",
+    "wap": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "references/",
+    "SKILL.md",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
@@ -15,16 +37,17 @@
     "git-check": "node scripts/git-hygiene-check.mjs"
   },
   "keywords": [
-    "agent-skill",
-    "ai-agent",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "agent-skills",
+    "ai-coding",
     "web-architecture",
-    "backend-engineering",
-    "production-readiness",
+    "system-design",
     "owasp",
-    "kubernetes",
-    "gateway-api",
-    "opentelemetry",
-    "rfc-10017",
-    "git-workflow"
+    "devops",
+    "nodejs",
+    "backend",
+    "production-ready"
   ]
 }
