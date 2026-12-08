@@ -13,8 +13,8 @@
     "url": "https://github.com/jimalik0113-coder/web-architecture-playbook/issues"
   },
   "bin": {
-    "web-architecture-playbook": "./bin/cli.mjs",
-    "wap": "./bin/cli.mjs"
+    "web-architecture-playbook": "bin/cli.mjs",
+    "wap": "bin/cli.mjs"
   },
   "files": [
     "bin/",
