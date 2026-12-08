@@ -1,0 +1,30 @@
+{
+  "name": "web-architecture-playbook",
+  "version": "3.0.0",
+  "description": "2026-calibrated end-to-end production website & backend engineering Agent Skill with 8 progressive-disclosure manuals, 25 production blueprints, and 4 zero-dependency verification CLIs.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "advisor": "node scripts/arch-advisor.mjs",
+    "scaffold": "node scripts/scaffold-web-baseline.mjs",
+    "audit": "node scripts/audit-web-repo.mjs",
+    "git-check": "node scripts/git-hygiene-check.mjs"
+  },
+  "keywords": [
+    "agent-skill",
+    "ai-agent",
+    "web-architecture",
+    "backend-engineering",
+    "production-readiness",
+    "owasp",
+    "kubernetes",
+    "gateway-api",
+    "opentelemetry",
+    "rfc-10017",
+    "git-workflow"
+  ]
+}
