@@ -438,9 +438,9 @@ if (asJson) {
       console.log(`   - Reference: ${ref}`);
     });
     console.log(`\nVerification Contract (MANDATORY after editing):`);
-    console.log(`1. Run \`npx github:jimalik0113-coder/web-architecture-playbook audit . --strict\` and verify GRADE A+ (0 HIGH, 0 MEDIUM).`);
+    console.log(`1. Run \`npx web-architecture-playbook audit . --strict\` and verify GRADE A+ (0 HIGH, 0 MEDIUM).`);
     console.log(`2. Run the project's test suite to confirm zero regressions.`);
-    console.log(`3. Run \`npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "fix(security): resolve ${findings.length} production audit findings" --strict\` before committing.`);
+    console.log(`3. Run \`npx web-architecture-playbook git-check . --msg "fix(security): resolve ${findings.length} production audit findings" --strict\` before committing.`);
   }
 } else {
   const gradeBadge = grade === "A+" ? `${C.bgGreen} GRADE ${grade} ${C.reset}` : high > 0 ? `${C.bgRed} GRADE ${grade} ${C.reset}` : `${C.bgYellow} GRADE ${grade} ${C.reset}`;

@@ -12,8 +12,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/web-architecture-playbook"><img src="https://img.shields.io/npm/v/web-architecture-playbook?color=38bdf8&amp;label=npm" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/web-architecture-playbook"><img src="https://img.shields.io/npm/dw/web-architecture-playbook?color=3FB950&amp;label=downloads" alt="npm weekly downloads"/></a>
+  <a href="https://github.com/marketplace/actions/web-architecture-playbook-audit"><img src="https://img.shields.io/badge/Marketplace-GitHub%20Action-58A6FF.svg" alt="GitHub Actions Marketplace"/></a>
   <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml"><img src="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.2.0-38bdf8.svg" alt="Release v3.2.0"/></a>
   <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/"><img src="https://img.shields.io/badge/在线计算器-GitHub%20Pages-3FB950.svg" alt="在线交互计算器"/></a>
   <img src="https://img.shields.io/badge/dependencies-zero-a78bfa.svg" alt="零依赖"/>
   <img src="https://img.shields.io/badge/audit%20rules-26-f59e0b.svg" alt="26 条审计规则"/>
@@ -21,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/">在线互动计算器</a> · <a href="./SKILL.md">Agent 入口 (SKILL.md)</a> · <a href="./CONTRIBUTING.md">参与贡献</a>
+  <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://www.npmjs.com/package/web-architecture-playbook">npm 包主页</a> · <a href="https://github.com/marketplace/actions/web-architecture-playbook-audit">GitHub Action</a> · <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/">在线互动计算器</a> · <a href="./SKILL.md">Agent 入口 (SKILL.md)</a> · <a href="./CONTRIBUTING.md">参与贡献</a>
 </p>
 
 ---
@@ -30,10 +32,10 @@
 
 ```bash
 # 1. 扫描你的项目（或本地复现 ./examples/vulnerable-starter）
-npx github:jimalik0113-coder/web-architecture-playbook audit .
+npx web-architecture-playbook audit .
 
 # 2. 直接输出按优先级排好的 AI 修复提示词，复制喂给 Claude Code / Cursor 闭环修到 Grade A+
-npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
+npx web-architecture-playbook audit . --ai-prompt
 ```
 
 *(手机浏览？直接打开 **[在线互动架构计算器与 26 条规则浏览器](https://jimalik0113-coder.github.io/web-architecture-playbook/)** 零命令行 5 秒体验！)*
@@ -74,8 +76,8 @@ npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
 **一行命令本地复现 `GRADE F (10) → GRADE A+ (0)` 样本对比**：
 
 ```bash
-npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/vulnerable-starter
-npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/production-ready --strict
+npx web-architecture-playbook audit ./examples/vulnerable-starter
+npx web-architecture-playbook audit ./examples/production-ready --strict
 ```
 
 ---
@@ -84,10 +86,10 @@ npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/producti
 
 ```bash
 # 方式 A：通过 npx 一键安装到对应 Agent Skill 目录（仅需 Node.js >= 18，零外部依赖）
-npx github:jimalik0113-coder/web-architecture-playbook install claude       # ~/.claude/skills/
-npx github:jimalik0113-coder/web-architecture-playbook install cursor       # .cursor/skills/
-npx github:jimalik0113-coder/web-architecture-playbook install antigravity  # ~/.gemini/config/skills/
-npx github:jimalik0113-coder/web-architecture-playbook install project      # .agents/skills/（团队 Git 共享）
+npx web-architecture-playbook install claude       # ~/.claude/skills/
+npx web-architecture-playbook install cursor       # .cursor/skills/
+npx web-architecture-playbook install antigravity  # ~/.gemini/config/skills/
+npx web-architecture-playbook install project      # .agents/skills/（团队 Git 共享）
 
 # 方式 B：直接 Git 克隆
 git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git ~/.gemini/config/skills/web-architecture-playbook
@@ -99,18 +101,18 @@ git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git ~/.
 
 ```bash
 # 1. 26 项 OWASP 与生产审计 + --ai-prompt 自动生成 AI 修复指令
-npx github:jimalik0113-coder/web-architecture-playbook audit . --strict
-npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
+npx web-architecture-playbook audit . --strict
+npx web-architecture-playbook audit . --ai-prompt
 
 # 2. 开箱预设档位（startup | growth | scale）或零依赖交互问答向导
-npx github:jimalik0113-coder/web-architecture-playbook advisor --preset growth
-npx github:jimalik0113-coder/web-architecture-playbook advisor --interactive
+npx web-architecture-playbook advisor --preset growth
+npx web-architecture-playbook advisor --interactive
 
 # 3. 一键脚手架生产基线（.gitignore / .env.example / PR 核查模板 / CI+gitleaks / 固定版本非 root Dockerfile）
-npx github:jimalik0113-coder/web-architecture-playbook scaffold ./my-app --stack node --dry-run
+npx web-architecture-playbook scaffold ./my-app --stack node --dry-run
 
 # 4. 提交与 PR 前置 Git 守卫（拦截 main 直推、校验 Conventional Commits、冲突标记、暂存区密钥/.env）
-npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
+npx web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
 ```
 
 ---
@@ -157,7 +159,7 @@ jobs:
 
 ## 欢迎拿自己的项目跑一遍并提 PR！
 
-如果你在真实项目中踩过其他生产坑，欢迎提交 PR 补充第 27、28 条审计规则或新蓝图（见 [CONTRIBUTING.md](./CONTRIBUTING.md)）。本地运行 `npm test` 即可跑完 110+ 项全量自动化测试。
+如果你在真实项目中踩过其他生产坑，欢迎提交 PR 补充第 27、28 条审计规则或新蓝图（见 [CONTRIBUTING.md](./CONTRIBUTING.md)）。本地运行 `npm test` 即可跑完 153 项全量自动化测试。
 
 ## 开源协议
 

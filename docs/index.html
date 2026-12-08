@@ -170,7 +170,7 @@
     </p>
     <div class="try-bar">
       <div class="try-tag">3s TRY</div>
-      <div class="try-code" id="heroCmd">npx github:jimalik0113-coder/web-architecture-playbook audit .</div>
+      <div class="try-code" id="heroCmd">npx web-architecture-playbook audit .</div>
       <button class="copy-btn" data-copy="heroCmd" type="button">COPY</button>
     </div>
   </div>
@@ -262,7 +262,7 @@
         <span class="code-caption" id="tabCaption">Install globally into ~/.claude/skills/web-architecture-playbook</span>
         <button class="btn" data-copy="tabCode" type="button">Copy Snippet</button>
       </div>
-      <div class="code-block" id="tabCode">npx github:jimalik0113-coder/web-architecture-playbook install claude</div>
+      <div class="code-block" id="tabCode">npx web-architecture-playbook install claude</div>
     </div>
   </section>
 
@@ -283,8 +283,10 @@
   </section>
 
   <footer>
-    <span>MIT License · Zero runtime dependencies · 150+ automated CI assertions</span>
+    <span>MIT License · Zero runtime dependencies · 153 automated CI assertions</span>
     <span>
+      <a href="https://www.npmjs.com/package/web-architecture-playbook" target="_blank" rel="noopener">npm Package</a> ·
+      <a href="https://github.com/marketplace/actions/web-architecture-playbook-audit" target="_blank" rel="noopener">GitHub Action</a> ·
       <a href="https://github.com/jimalik0113-coder/web-architecture-playbook" target="_blank" rel="noopener">GitHub Repo</a> ·
       <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> ·
       <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/blob/main/README.zh-CN.md" target="_blank" rel="noopener">简体中文文档</a>
@@ -390,11 +392,11 @@ document.querySelectorAll("[data-preset]").forEach(btn => {
 updateCalc(false);
 
 const TABS = {
-  claude:      { cap: "Install globally into ~/.claude/skills/web-architecture-playbook", code: "npx github:jimalik0113-coder/web-architecture-playbook install claude" },
-  cursor:      { cap: "Install into .cursor/skills/web-architecture-playbook in current workspace", code: "npx github:jimalik0113-coder/web-architecture-playbook install cursor" },
-  antigravity: { cap: "Install globally into ~/.gemini/config/skills/web-architecture-playbook", code: "npx github:jimalik0113-coder/web-architecture-playbook install antigravity" },
-  project:     { cap: "Share with your entire team via Git (.agents/skills/)", code: "npx github:jimalik0113-coder/web-architecture-playbook install project" },
-  aiprompt:    { cap: "Generate a prioritized fix prompt with manual citations for Claude Code / Cursor", code: "npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt" },
+  claude:      { cap: "Install globally into ~/.claude/skills/web-architecture-playbook", code: "npx web-architecture-playbook install claude" },
+  cursor:      { cap: "Install into .cursor/skills/web-architecture-playbook in current workspace", code: "npx web-architecture-playbook install cursor" },
+  antigravity: { cap: "Install globally into ~/.gemini/config/skills/web-architecture-playbook", code: "npx web-architecture-playbook install antigravity" },
+  project:     { cap: "Share with your entire team via Git (.agents/skills/)", code: "npx web-architecture-playbook install project" },
+  aiprompt:    { cap: "Generate a prioritized fix prompt with manual citations for Claude Code / Cursor", code: "npx web-architecture-playbook audit . --ai-prompt" },
   action:      { cap: "Drop into .github/workflows/wap-audit.yml to gate every Pull Request", code: "name: Production Architecture Audit\non: [pull_request]\njobs:\n  audit:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: jimalik0113-coder/web-architecture-playbook@v3.2.0\n        with:\n          path: \".\"\n          strict: \"true\"" },
   badge:       { cap: "Add a Grade A+ badge to your README once --strict passes", code: "[![Web Architecture Grade A+](https://img.shields.io/badge/Web%20Arch%20Audit-Grade%20A%2B-3FB950.svg)](https://github.com/jimalik0113-coder/web-architecture-playbook)" }
 };

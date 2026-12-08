@@ -12,8 +12,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/web-architecture-playbook"><img src="https://img.shields.io/npm/v/web-architecture-playbook?color=38bdf8&amp;label=npm" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/web-architecture-playbook"><img src="https://img.shields.io/npm/dw/web-architecture-playbook?color=3FB950&amp;label=downloads" alt="npm weekly downloads"/></a>
+  <a href="https://github.com/marketplace/actions/web-architecture-playbook-audit"><img src="https://img.shields.io/badge/Marketplace-GitHub%20Action-58A6FF.svg" alt="GitHub Actions Marketplace"/></a>
   <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml"><img src="https://github.com/jimalik0113-coder/web-architecture-playbook/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <a href="https://github.com/jimalik0113-coder/web-architecture-playbook/releases"><img src="https://img.shields.io/badge/release-v3.2.0-38bdf8.svg" alt="Release v3.2.0"/></a>
   <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/"><img src="https://img.shields.io/badge/Live%20Calculator-GitHub%20Pages-3FB950.svg" alt="Live Interactive Calculator"/></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0-34d399.svg" alt="Node >= 18"/></a>
   <img src="https://img.shields.io/badge/dependencies-zero-a78bfa.svg" alt="Zero Dependencies"/>
@@ -22,7 +24,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/">Interactive Calculator</a> · <a href="./SKILL.md">Agent Entrypoint (SKILL.md)</a> · <a href="./CONTRIBUTING.md">Contribute a Rule</a>
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://www.npmjs.com/package/web-architecture-playbook">npm Package</a> · <a href="https://github.com/marketplace/actions/web-architecture-playbook-audit">GitHub Action</a> · <a href="https://jimalik0113-coder.github.io/web-architecture-playbook/">Interactive Calculator</a> · <a href="./SKILL.md">Agent Entrypoint (SKILL.md)</a> · <a href="./CONTRIBUTING.md">Contribute a Rule</a>
 </p>
 
 ---
@@ -31,10 +33,10 @@
 
 ```bash
 # 1. Audit your repo (or test on ./examples/vulnerable-starter)
-npx github:jimalik0113-coder/web-architecture-playbook audit .
+npx web-architecture-playbook audit .
 
 # 2. Generate a structured remediation prompt to paste straight into Claude Code / Cursor
-npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
+npx web-architecture-playbook audit . --ai-prompt
 ```
 
 *(On mobile? Try the **[Live Interactive Capacity Calculator & 26-Rule Explorer](https://jimalik0113-coder.github.io/web-architecture-playbook/)** right in your browser!)*
@@ -76,13 +78,13 @@ Every guardrail in this playbook is verifiable locally — cutting AI-generated 
 
 ```bash
 # Unassisted AI starter -> GRADE F (4 HIGH, 6 MEDIUM)
-npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/vulnerable-starter
+npx web-architecture-playbook audit ./examples/vulnerable-starter
 
 # Generate exact remediation prompt for Claude Code / Cursor
-npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/vulnerable-starter --ai-prompt
+npx web-architecture-playbook audit ./examples/vulnerable-starter --ai-prompt
 
 # Same app after applying Web Architecture Playbook -> GRADE A+ (0 findings)
-npx github:jimalik0113-coder/web-architecture-playbook audit ./examples/production-ready --strict
+npx web-architecture-playbook audit ./examples/production-ready --strict
 ```
 
 ---
@@ -103,10 +105,10 @@ flowchart LR
 
 ```bash
 # Option A: Install directly via npx (copies SKILL.md, references/, scripts/, bin/)
-npx github:jimalik0113-coder/web-architecture-playbook install claude       # ~/.claude/skills/
-npx github:jimalik0113-coder/web-architecture-playbook install cursor       # .cursor/skills/
-npx github:jimalik0113-coder/web-architecture-playbook install antigravity  # ~/.gemini/config/skills/
-npx github:jimalik0113-coder/web-architecture-playbook install project      # .agents/skills/ (team Git)
+npx web-architecture-playbook install claude       # ~/.claude/skills/
+npx web-architecture-playbook install cursor       # .cursor/skills/
+npx web-architecture-playbook install antigravity  # ~/.gemini/config/skills/
+npx web-architecture-playbook install project      # .agents/skills/ (team Git)
 
 # Option B: Clone directly via Git (requires only Node.js >= 18, zero npm install)
 git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git ~/.claude/skills/web-architecture-playbook
@@ -122,18 +124,18 @@ Every CLI supports `--help`, `--json`, `--strict`, and runs with bare **Node.js 
 
 ```bash
 # 1. Audit any web repo against 26 OWASP & production rules (or generate --ai-prompt fix loop)
-npx github:jimalik0113-coder/web-architecture-playbook audit . --strict
-npx github:jimalik0113-coder/web-architecture-playbook audit . --ai-prompt
+npx web-architecture-playbook audit . --strict
+npx web-architecture-playbook audit . --ai-prompt
 
 # 2. Instant architecture presets (startup | growth | scale) or zero-dep interactive wizard
-npx github:jimalik0113-coder/web-architecture-playbook advisor --preset growth
-npx github:jimalik0113-coder/web-architecture-playbook advisor --interactive
+npx web-architecture-playbook advisor --preset growth
+npx web-architecture-playbook advisor --interactive
 
 # 3. Scaffold .gitignore, .env.example, PR checklist, CI+gitleaks & pinned non-root Dockerfile
-npx github:jimalik0113-coder/web-architecture-playbook scaffold ./my-app --stack node --dry-run
+npx web-architecture-playbook scaffold ./my-app --stack node --dry-run
 
 # 4. Pre-commit & pre-PR Git guard (branch, Conventional Commits, conflicts, staged secrets, .gitignore)
-npx github:jimalik0113-coder/web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
+npx web-architecture-playbook git-check . --msg "feat(orders): add Idempotency-Key" --strict
 ```
 
 ---
@@ -222,7 +224,7 @@ Once your repo passes `--strict` with **0 HIGH, 0 MEDIUM**, showcase your **Grad
 ```bash
 git clone https://github.com/jimalik0113-coder/web-architecture-playbook.git
 cd web-architecture-playbook
-npm test   # Runs 110+ assertions across all 4 CLIs, 26 audit rules, 4 stacks, and link integrity
+npm test   # Runs 153 assertions across all 4 CLIs, 26 audit rules, 4 stacks, and link integrity
 ```
 
 Run `audit` on your own web repo — spotted a production failure mode we didn't cover yet? **PRs for Rule #27+ are warmly welcomed!** See [CONTRIBUTING.md](./CONTRIBUTING.md).
