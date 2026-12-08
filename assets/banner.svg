@@ -1,94 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Web Architecture Playbook — Stop AI coding assistants from shipping toy code that breaks in production">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#0a1628"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="18%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="85%" cy="80%" r="45%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="55%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
-    </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.45"/>
-    </pattern>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 356" width="1280" height="356" role="img" aria-label="Web Architecture Playbook — Flat Scientific Technical Monograph Banner">
+  <!-- Pure flat archival paper canvas: zero gradients, zero drop-shadows, zero neon -->
+  <rect width="1280" height="356" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="354.5" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Nature/USENIX top hairline rule -->
+  <rect x="0" y="0" width="1280" height="5" fill="#222222"/>
+  <rect x="0" y="0" width="310" height="5" fill="#2166AC"/>
 
-  <rect width="1280" height="420" rx="18" fill="url(#bg)"/>
-  <rect width="1280" height="420" rx="18" fill="url(#grid)"/>
-  <rect width="1280" height="420" rx="18" fill="url(#glow1)"/>
-  <rect width="1280" height="420" rx="18" fill="url(#glow2)"/>
-  <rect x="1" y="1" width="1278" height="418" rx="17" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.8"/>
+  <!-- Left column: Editorial Scientific Typography -->
+  <g font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+    <!-- Technical tag line -->
+    <rect x="48" y="34" width="10" height="10" fill="#2166AC"/>
+    <text x="68" y="43" fill="#555555" font-size="12.5" font-weight="700" letter-spacing="1.2">TECHNICAL PLAYBOOK · AGENT SKILL · 2026 CALIBRATED · MIT</text>
 
-  <!-- Top eyebrow pill -->
-  <rect x="64" y="46" width="388" height="32" rx="16" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-  <circle cx="84" cy="62" r="5" fill="#34d399"/>
-  <text x="99" y="67" fill="#bae6fd" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600" letter-spacing="0.4">2026 AGENT SKILL · CLAUDE CODE · CURSOR · ANTIGRAVITY</text>
+    <!-- Title -->
+    <text x="48" y="106" fill="#111827" font-size="48" font-weight="700" letter-spacing="-0.8">Web Architecture Playbook</text>
+    <line x1="48" y1="122" x2="776" y2="122" stroke="#222222" stroke-width="1.2"/>
 
-  <!-- Main Title -->
-  <text x="64" y="148" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2">Web Architecture Playbook</text>
-  <rect x="64" y="164" width="168" height="4" rx="2" fill="url(#accent)"/>
+    <!-- Scientific claim / subtitle -->
+    <text x="48" y="154" fill="#334155" font-size="19" font-weight="400">Stop Claude Code, Cursor &amp; Antigravity from shipping toy demos that break in production.</text>
 
-  <!-- Sharp pain-point hook -->
-  <text x="64" y="208" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500">Stop AI coding assistants from shipping toy demos that break in production.</text>
+    <!-- Flat CNS Semantic Metric Strip -->
+    <g transform="translate(48, 178)">
+      <rect x="0" y="0" width="142" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="48" fill="#2166AC"/>
+      <text x="16" y="21" fill="#2166AC" font-size="18" font-weight="700">8</text>
+      <text x="34" y="21" fill="#111827" font-size="13" font-weight="700">Manuals</text>
+      <text x="16" y="38" fill="#666666" font-size="11">Progressive load</text>
 
-  <!-- 4 Stat Pills -->
-  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">
-    <rect x="64" y="236" width="212" height="38" rx="10" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.4"/>
-    <text x="82" y="260" fill="#38bdf8">8</text>
-    <text x="100" y="260" fill="#e2e8f0">Progressive Manuals</text>
+      <rect x="154" y="0" width="146" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="154" y="0" width="4" height="48" fill="#1B7837"/>
+      <text x="170" y="21" fill="#1B7837" font-size="18" font-weight="700">25</text>
+      <text x="197" y="21" fill="#111827" font-size="13" font-weight="700">Blueprints</text>
+      <text x="170" y="38" fill="#666666" font-size="11">SQL · K8s · CI/CD</text>
 
-    <rect x="290" y="236" width="210" height="38" rx="10" fill="#111c33" stroke="#34d399" stroke-opacity="0.4"/>
-    <text x="308" y="260" fill="#34d399">25</text>
-    <text x="334" y="260" fill="#e2e8f0">Prod Blueprints</text>
+      <rect x="312" y="0" width="152" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="312" y="0" width="4" height="48" fill="#B2182B"/>
+      <text x="328" y="21" fill="#B2182B" font-size="18" font-weight="700">26</text>
+      <text x="355" y="21" fill="#111827" font-size="13" font-weight="700">Audit Rules</text>
+      <text x="328" y="38" fill="#666666" font-size="11">OWASP &amp; Prod</text>
 
-    <rect x="514" y="236" width="240" height="38" rx="10" fill="#111c33" stroke="#f59e0b" stroke-opacity="0.45"/>
-    <text x="532" y="260" fill="#fbbf24">26</text>
-    <text x="558" y="260" fill="#e2e8f0">OWASP &amp; Prod Rules</text>
+      <rect x="476" y="0" width="142" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="476" y="0" width="4" height="48" fill="#F1A340"/>
+      <text x="492" y="21" fill="#B35806" font-size="18" font-weight="700">4</text>
+      <text x="510" y="21" fill="#111827" font-size="13" font-weight="700">Node CLIs</text>
+      <text x="492" y="38" fill="#666666" font-size="11">Zero npm deps</text>
 
-    <rect x="768" y="236" width="218" height="38" rx="10" fill="#111c33" stroke="#a78bfa" stroke-opacity="0.45"/>
-    <text x="786" y="260" fill="#c4b5fd">4</text>
-    <text x="804" y="260" fill="#e2e8f0">Zero-Dep Node CLIs</text>
+      <rect x="630" y="0" width="98" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="630" y="0" width="4" height="48" fill="#762A83"/>
+      <text x="644" y="21" fill="#762A83" font-size="16" font-weight="700">134</text>
+      <text x="676" y="21" fill="#111827" font-size="12" font-weight="700">Tests</text>
+      <text x="644" y="38" fill="#666666" font-size="11">All CI green</text>
+    </g>
+
+    <!-- Flat Monospace Command Strip -->
+    <rect x="48" y="254" width="728" height="52" fill="#F8FAFC" stroke="#222222" stroke-width="1.2"/>
+    <rect x="48" y="254" width="78" height="52" fill="#222222"/>
+    <text x="87" y="285" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">TRY NOW</text>
+    <text x="142" y="286" fill="#2166AC" font-family="Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700">$</text>
+    <text x="160" y="286" fill="#111827" font-family="Consolas, 'Liberation Mono', monospace" font-size="15.5">npx github:jimalik0113-coder/web-architecture-playbook audit .</text>
   </g>
 
-  <!-- Live Command Bar -->
-  <rect x="64" y="302" width="840" height="58" rx="12" fill="#060a12" stroke="#334155" stroke-width="1.2"/>
-  <circle cx="88" cy="331" r="5" fill="#ef4444"/>
-  <circle cx="105" cy="331" r="5" fill="#f59e0b"/>
-  <circle cx="122" cy="331" r="5" fill="#22c55e"/>
-  <text x="148" y="337" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="700">$</text>
-  <text x="168" y="337" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5">npx github:jimalik0113-coder/web-architecture-playbook audit .</text>
+  <!-- Right column: Flat Scientific Schematic Inset (Panels a & b) -->
+  <g transform="translate(820, 32)" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+    <rect x="0" y="0" width="412" height="292" fill="#FAFBFD" stroke="#222222" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="412" y2="32" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="14" y="21" fill="#222222" font-size="12" font-weight="700">a</text>
+    <text x="29" y="21" fill="#475569" font-size="11.5" font-weight="700">STATIC REPO AUDIT PROFILE (N = 26 RULES)</text>
 
-  <!-- Right Floating Score Card -->
-  <g transform="translate(954, 62)">
-    <rect width="266" height="298" rx="14" fill="#0b1222" stroke="#334155" stroke-width="1.3"/>
-    <rect width="266" height="36" rx="14" fill="#111c33"/>
-    <rect y="22" width="266" height="14" fill="#111c33"/>
-    <text x="18" y="23" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">LIVE REPO AUDIT · 18ms</text>
+    <!-- Mini scientific horizontal comparison bars (clean axes: top/right spine off) -->
+    <line x1="126" y1="54" x2="126" y2="148" stroke="#222222" stroke-width="1"/>
+    <line x1="126" y1="148" x2="384" y2="148" stroke="#222222" stroke-width="1"/>
 
-    <rect x="18" y="54" width="230" height="44" rx="8" fill="#2a1118" stroke="#ef4444" stroke-opacity="0.5"/>
-    <text x="30" y="73" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">HIGH · AUTH-01 (RFC 10017)</text>
-    <text x="30" y="90" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="11">JWT stored in localStorage</text>
+    <!-- Row 1: Default AI (10 violations) -->
+    <text x="118" y="84" text-anchor="end" fill="#222222" font-size="11.5" font-weight="700">Default AI</text>
+    <rect x="126" y="67" width="112" height="24" fill="#B2182B" stroke="#222222" stroke-width="0.9"/>
+    <rect x="238" y="67" width="104" height="24" fill="#F1A340" stroke="#222222" stroke-width="0.9"/>
+    <text x="182" y="83" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">4 HIGH</text>
+    <text x="290" y="83" text-anchor="middle" fill="#222222" font-size="10.5" font-weight="700">6 MED</text>
+    <text x="350" y="83" fill="#B2182B" font-size="11" font-weight="700">F</text>
 
-    <rect x="18" y="108" width="230" height="44" rx="8" fill="#2a1118" stroke="#ef4444" stroke-opacity="0.5"/>
-    <text x="30" y="127" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">HIGH · SEC-03 (OWASP SQLi)</text>
-    <text x="30" y="144" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="11">Template `${id}` in query()</text>
+    <!-- Row 2: With Playbook (0 violations) -->
+    <text x="118" y="128" text-anchor="end" fill="#222222" font-size="11.5" font-weight="700">With Playbook</text>
+    <rect x="126" y="111" width="14" height="24" fill="#1B7837" stroke="#222222" stroke-width="0.9"/>
+    <text x="148" y="127" fill="#1B7837" font-size="11.5" font-weight="700">0 HIGH · 0 MED  (GRADE A+)</text>
 
-    <rect x="18" y="162" width="230" height="44" rx="8" fill="#291f0d" stroke="#f59e0b" stroke-opacity="0.5"/>
-    <text x="30" y="181" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">MED · SHUTDOWN-01 (K8s)</text>
-    <text x="30" y="198" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="11">Missing SIGTERM drain</text>
+    <text x="255" y="166" text-anchor="middle" fill="#666666" font-size="10.5">Detected Production &amp; OWASP Findings (Lower is Better)</text>
 
-    <rect x="18" y="222" width="230" height="56" rx="10" fill="#082a20" stroke="#10b981" stroke-opacity="0.65"/>
-    <text x="32" y="246" fill="#34d399" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="800">✓ After Loading Skill</text>
-    <text x="32" y="266" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="12">GRADE A+ · 0 HIGH · 0 MED</text>
+    <!-- Divider to Panel b -->
+    <line x1="0" y1="182" x2="412" y2="182" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="14" y="202" fill="#222222" font-size="12" font-weight="700">b</text>
+    <text x="29" y="202" fill="#475569" font-size="11.5" font-weight="700">AUTOMATED VERIFICATION PIPELINE</text>
+
+    <!-- Crisp flat pipeline boxes -->
+    <g transform="translate(14, 218)" font-size="10.5" font-weight="700" text-anchor="middle">
+      <rect x="0" y="0" width="66" height="44" fill="#FFFFFF" stroke="#2166AC" stroke-width="1.2"/>
+      <text x="33" y="19" fill="#2166AC">1. Size</text>
+      <text x="33" y="34" fill="#555555" font-weight="400" font-size="9.5">Stage 1–4</text>
+
+      <line x1="66" y1="22" x2="78" y2="22" stroke="#222222" stroke-width="1.2"/>
+      <polygon points="78,18 84,22 78,26" fill="#222222"/>
+
+      <rect x="84" y="0" width="76" height="44" fill="#FFFFFF" stroke="#2166AC" stroke-width="1.2"/>
+      <text x="122" y="19" fill="#2166AC">2. Scaffold</text>
+      <text x="122" y="34" fill="#555555" font-weight="400" font-size="9.5">CI + Docker</text>
+
+      <line x1="160" y1="22" x2="172" y2="22" stroke="#222222" stroke-width="1.2"/>
+      <polygon points="172,18 178,22 172,26" fill="#222222"/>
+
+      <rect x="178" y="0" width="96" height="44" fill="#FFFFFF" stroke="#B2182B" stroke-width="1.2"/>
+      <text x="226" y="19" fill="#B2182B">3. Audit (26)</text>
+      <text x="226" y="34" fill="#555555" font-weight="400" font-size="9.5">OWASP · K8s</text>
+
+      <line x1="274" y1="22" x2="286" y2="22" stroke="#222222" stroke-width="1.2"/>
+      <polygon points="286,18 292,22 286,26" fill="#222222"/>
+
+      <rect x="292" y="0" width="92" height="44" fill="#F4FAF6" stroke="#1B7837" stroke-width="1.4"/>
+      <text x="338" y="19" fill="#1B7837">4. Git Gate</text>
+      <text x="338" y="34" fill="#1B7837" font-weight="400" font-size="9.5">Zero Leaks</text>
+    </g>
   </g>
 </svg>

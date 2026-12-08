@@ -49,6 +49,16 @@ AI coding assistants are fantastic at generating plausible demos — and notorio
 
 ---
 
+## Quantitative Systems Benchmarks (2026 Calibrated)
+
+Every rule and sizing threshold in this playbook is grounded in concrete systems numbers — from the **130× burst Mean Trap** (`arch-advisor.mjs`) and **1,000-Pod Service Mesh RAM overhead** (`-99.2%` moving from per-Pod Sidecars to Ambient/eBPF) to the **`28 ms` end-to-end sync request latency budget**:
+
+<p align="center">
+  <img src="./assets/architecture-benchmark.svg" alt="Quantitative systems benchmarks: (a) 130x Capacity Mean Trap at 1.95M DAU, (b) 1,000-Pod Service Mesh memory and data-plane hops, (c) 28 ms end-to-end sync latency budget" width="100%"/>
+</p>
+
+---
+
 ## How Agents Use It (Zero Context Bloat)
 
 ```mermaid
