@@ -48,12 +48,12 @@ npx github:jimalik0113-coder/web-architecture-playbook audit .
 
 ---
 
-## 量化架构基准（2026 校订实测模型）
+## 核心工程效果与量化基准（2026 校订）
 
-本 Skill 中的所有选型门槛与容量公式均对应真实工程量化指标——包括 **130 倍突发均值陷阱**（`arch-advisor.mjs`）、**1,000 Pod 服务网格代理内存对比**（Sidecar → Ambient/eBPF 降幅达 `-99.2%`），以及 **端到端 `28 ms` 同步链路延迟预算**：
+本 Skill 的每一条铁律均配合确定性 CLI 验证与真实系统数学模型——在 `<10 ms` 内将 AI 生成项目的隐患从 **`GRADE F`（10 项告警）清零至 `GRADE A+`**，自动预警 **130 倍突发均值陷阱**，并锚定 **`28 ms` 端到端同步延迟预算**：
 
 <p align="center">
-  <img src="./assets/architecture-benchmark.svg" alt="量化系统基准图：(a) 195 万 DAU 130 倍均值陷阱，(b) 1,000 Pod 服务网格内存与跳数，(c) 28ms 端到端同步延迟预算" width="100%"/>
+  <img src="./assets/architecture-benchmark.svg" alt="核心工程效果与基准：(a) 26 条自动审计 GRADE F 到 A+，(b) 195 万 DAU 130 倍均值陷阱，(c) 28ms 端到端同步延迟预算" width="100%"/>
 </p>
 
 ---

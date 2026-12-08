@@ -49,12 +49,12 @@ AI coding assistants are fantastic at generating plausible demos — and notorio
 
 ---
 
-## Quantitative Systems Benchmarks (2026 Calibrated)
+## Core Engineering Impact & Calibrated Benchmarks (2026)
 
-Every rule and sizing threshold in this playbook is grounded in concrete systems numbers — from the **130× burst Mean Trap** (`arch-advisor.mjs`) and **1,000-Pod Service Mesh RAM overhead** (`-99.2%` moving from per-Pod Sidecars to Ambient/eBPF) to the **`28 ms` end-to-end sync request latency budget**:
+Every guardrail in this playbook is backed by deterministic CLI verification and real systems math — cutting AI-generated repo defects from **`GRADE F` (10 findings) → `GRADE A+` (0 findings)** in `<10 ms`, exposing the **130× burst Mean Trap**, and enforcing a **`28 ms` end-to-end sync latency budget**:
 
 <p align="center">
-  <img src="./assets/architecture-benchmark.svg" alt="Quantitative systems benchmarks: (a) 130x Capacity Mean Trap at 1.95M DAU, (b) 1,000-Pod Service Mesh memory and data-plane hops, (c) 28 ms end-to-end sync latency budget" width="100%"/>
+  <img src="./assets/architecture-benchmark.svg" alt="Core engineering impact: (a) 26-rule auto-audit impact GRADE F to A+, (b) 130x Capacity Mean Trap at 1.95M DAU, (c) 28 ms end-to-end sync latency budget" width="100%"/>
 </p>
 
 ---
